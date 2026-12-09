@@ -1,0 +1,382 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App -->
+    <string name="app_name">LexiLearn</string>
+    <string name="app_tagline">Học từ vựng mỗi ngày, tiến bộ mỗi ngày</string>
+    <string name="app_version_format">Phiên bản %s (SQLite Edition)</string>
+
+    <!-- Splash -->
+    <string name="splash_badge">Học tiếng Anh thông minh • Chuẩn Material 3</string>
+    <string name="splash_loading">Đang khởi tạo dữ liệu…</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_skip">Bỏ qua</string>
+    <string name="onboarding_continue">Tiếp tục →</string>
+    <string name="onboarding_start">Bắt đầu học ngay</string>
+    <string name="onboarding_finish">Bắt đầu →</string>
+
+    <string name="onboarding_page1_title">Học từ vựng theo chủ đề đa dạng</string>
+    <string name="onboarding_page1_desc">Hơn 50+ bộ từ vựng thông dụng từ giao tiếp hàng ngày, du lịch, công nghệ đến luyện thi TOEIC/IELTS với phương pháp khoa học.</string>
+    <string name="onboarding_page2_title">Flashcard thông minh</string>
+    <string name="onboarding_page2_desc">Học từng từ, lật thẻ xem nghĩa và ví dụ. Đánh dấu mức độ ghi nhớ để hệ thống lên lịch ôn tập phù hợp.</string>
+    <string name="onboarding_page3_title">Quiz &amp; Thống kê</string>
+    <string name="onboarding_page3_desc">Kiểm tra bản thân với quiz trắc nghiệm 4 lựa chọn. Theo dõi tiến độ học tập và chuỗi ngày học liên tiếp.</string>
+
+    <string name="onboarding_feature_topics">Chủ đề sinh động</string>
+    <string name="onboarding_feature_topics_desc">Hình ảnh minh họa &amp; phiên âm IPA chuẩn.</string>
+    <string name="onboarding_feature_flashcard">Flashcard thông minh</string>
+    <string name="onboarding_feature_flashcard_desc">Lật thẻ, đánh giá mức độ ghi nhớ và ôn tập đúng lúc.</string>
+    <string name="onboarding_feature_quiz">Quiz &amp; Thống kê</string>
+    <string name="onboarding_feature_quiz_desc">Theo dõi tiến độ học tập và chuỗi streak mỗi ngày.</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_home">Trang chủ</string>
+    <string name="nav_topics">Học từ</string>
+    <string name="nav_review">Ôn tập</string>
+    <string name="nav_profile">Cá nhân</string>
+
+    <!-- Home Fragment -->
+    <string name="home_title">Trang Chủ</string>
+    <string name="home_streak_format">%d ngày liên tiếp</string>
+    <string name="home_words_memorized_format">%d từ đã thuộc</string>
+    <string name="home_goal_title">Mục tiêu hôm nay</string>
+    <string name="home_goal_progress_format">%1$d / %2$d từ</string>
+    <string name="home_goal_remaining_format">Còn %d từ nữa!</string>
+    <string name="home_goal_completed">Hoàn thành mục tiêu hôm nay! 🎉</string>
+    <string name="home_quick_actions">Hành động nhanh</string>
+    <string name="home_action_learn_new">Học từ mới</string>
+    <string name="home_action_learn_new_desc_format">%d từ chưa học</string>
+    <string name="home_action_flashcard">Ôn Flashcard</string>
+    <string name="home_action_flashcard_desc_format">%d từ cần ôn</string>
+    <string name="home_action_quiz">Làm kiểm tra</string>
+    <string name="home_action_quiz_desc">Quiz 10 câu</string>
+    <string name="home_action_review">Từ cần ôn</string>
+    <string name="home_action_review_desc_format">%d từ đến hạn</string>
+    <string name="home_suggested_topics">Gợi ý chủ đề hôm nay</string>
+    <string name="home_see_all">Xem tất cả</string>
+    <string name="home_recent">Chủ đề vừa học gần đây</string>
+    <string name="home_continue_learning">Tiếp tục bài học →</string>
+    <string name="home_no_recent">Bạn chưa học từ nào. Hãy bắt đầu!</string>
+
+    <!-- Topics Fragment -->
+    <string name="topics_title">Học Từ</string>
+    <string name="topics_search_hint">Tìm chủ đề…</string>
+    <string name="topics_empty_title">Chưa có chủ đề nào</string>
+    <string name="topics_empty_desc">Nhấn nút + để tạo chủ đề đầu tiên của bạn</string>
+    <string name="topics_add_new">Tạo chủ đề</string>
+    <string name="topics_words_count_format">%d từ</string>
+
+    <!-- Topic Detail -->
+    <string name="topic_detail_title">Chi Tiết Bộ Từ Vựng</string>
+    <string name="topic_detail_progress">Tiến độ ghi nhớ</string>
+    <string name="topic_detail_progress_format">%1$d / %2$d từ (%3$d%%)</string>
+    <string name="topic_detail_memorized">Đã thuộc</string>
+    <string name="topic_detail_learning">Đang ôn</string>
+    <string name="topic_detail_new">Chưa học</string>
+    <string name="topic_detail_btn_flashcard">⚡ Học Flashcard</string>
+    <string name="topic_detail_btn_quiz_format">📋 Làm Quiz (%d)</string>
+    <string name="topic_detail_search_hint">Tìm từ vựng trong chủ đề…</string>
+    <string name="topic_detail_filter_all">Tất cả</string>
+    <string name="topic_detail_filter_new">Chưa học</string>
+    <string name="topic_detail_filter_learning">Đang ôn</string>
+    <string name="topic_detail_filter_memorized">Đã thuộc</string>
+    <string name="topic_detail_vocab_empty_title">Chưa có từ nào</string>
+    <string name="topic_detail_vocab_empty_desc">Nhấn nút + để thêm từ vựng mới</string>
+    <string name="topic_detail_delete_error_has_words">Chủ đề này còn %d từ. Hãy xóa tất cả từ trước khi xóa chủ đề.</string>
+
+    <!-- Topic Form -->
+    <string name="topic_form_create_title">Tạo Chủ Đề Mới</string>
+    <string name="topic_form_edit_title">Chỉnh Sửa Chủ Đề</string>
+    <string name="topic_form_name_label">Tên chủ đề từ vựng *</string>
+    <string name="topic_form_name_hint">Nhập tên chủ đề…</string>
+    <string name="topic_form_name_error">Tên chủ đề không được để trống</string>
+    <string name="topic_form_name_error_length">Tên chủ đề không được vượt quá 100 ký tự</string>
+    <string name="topic_form_desc_label">Mô tả (không bắt buộc)</string>
+    <string name="topic_form_desc_hint">Mô tả nội dung chủ đề…</string>
+    <string name="topic_form_icon_label">Chọn biểu tượng đại diện</string>
+    <string name="topic_form_color_label">Chọn màu nhận diện</string>
+    <string name="topic_form_btn_create">⊕ Tạo chủ đề</string>
+    <string name="topic_form_btn_save">Lưu thay đổi</string>
+    <string name="topic_form_btn_cancel">Hủy</string>
+
+    <!-- Vocabulary Form -->
+    <string name="vocab_form_create_title">Thêm Từ Vựng</string>
+    <string name="vocab_form_edit_title">Chỉnh Sửa Từ Vựng</string>
+    <string name="vocab_form_english_label">Từ tiếng Anh *</string>
+    <string name="vocab_form_english_hint">Nhập từ tiếng Anh…</string>
+    <string name="vocab_form_english_error">Từ tiếng Anh không được để trống</string>
+    <string name="vocab_form_english_duplicate">Từ này đã có trong chủ đề</string>
+    <string name="vocab_form_vietnamese_label">Nghĩa tiếng Việt *</string>
+    <string name="vocab_form_vietnamese_hint">Nhập nghĩa tiếng Việt…</string>
+    <string name="vocab_form_vietnamese_error">Nghĩa tiếng Việt không được để trống</string>
+    <string name="vocab_form_phonetic_label">Phiên âm IPA (không bắt buộc)</string>
+    <string name="vocab_form_phonetic_hint">/fəʊ.nɛt.ɪk/</string>
+    <string name="vocab_form_example_label">Câu ví dụ (không bắt buộc)</string>
+    <string name="vocab_form_example_hint">Nhập câu ví dụ tiếng Anh…</string>
+    <string name="vocab_form_translation_label">Dịch câu ví dụ (không bắt buộc)</string>
+    <string name="vocab_form_translation_hint">Nhập bản dịch…</string>
+    <string name="vocab_form_btn_save">Lưu từ vựng</string>
+    <string name="vocab_form_btn_cancel">Hủy</string>
+
+    <!-- Vocabulary Detail -->
+    <string name="vocab_detail_title">Chi Tiết Từ Vựng</string>
+    <string name="vocab_detail_definition">Định nghĩa &amp; Ý nghĩa</string>
+    <string name="vocab_detail_example">Câu ví dụ</string>
+    <string name="vocab_detail_btn_memorized">✓ Đánh dấu đã thuộc</string>
+    <string name="vocab_detail_btn_edit">Chỉnh sửa</string>
+    <string name="vocab_detail_btn_delete">Xóa từ</string>
+    <string name="vocab_detail_tts_unavailable">Thiết bị chưa hỗ trợ phát âm tiếng Anh. Vào Cài đặt → Ngôn ngữ → Văn bản thành giọng nói để cài đặt.</string>
+
+    <!-- Status labels -->
+    <string name="status_new">Chưa học</string>
+    <string name="status_learning">Đang ôn</string>
+    <string name="status_memorized">Đã thuộc</string>
+
+    <!-- Flashcard -->
+    <string name="flashcard_title">Học Flashcard</string>
+    <string name="flashcard_progress_format">%1$d / %2$d</string>
+    <string name="flashcard_tap_hint">Nhấn vào thẻ để xem nghĩa</string>
+    <string name="flashcard_tap_hide">Nhấn để ẩn nghĩa</string>
+    <string name="flashcard_card_accessibility">%1$s. %2$s</string>
+    <string name="flashcard_btn_forgot">Quên rồi</string>
+    <string name="flashcard_btn_forgot_days">1 ngày</string>
+    <string name="flashcard_btn_hard">Hơi nhớ</string>
+    <string name="flashcard_btn_hard_days">3 ngày</string>
+    <string name="flashcard_btn_remembered">Đã thuộc</string>
+    <string name="flashcard_btn_remembered_days">7 ngày</string>
+    <string name="flashcard_prev">Trước</string>
+    <string name="flashcard_next">Tiếp theo</string>
+    <string name="flashcard_session_complete">Hoàn thành phiên học!</string>
+    <string name="flashcard_no_words">Chủ đề này chưa có từ vựng để học.</string>
+    <string name="phase3_finish">Tổng kết</string>
+    <string name="phase3_speak">🔊 Phát âm</string>
+    <string name="phase3_schedule_explanation">Quên rồi: ôn sau 1 ngày • Hơi nhớ: 3 ngày • Đã thuộc: 7 ngày</string>
+    <!-- Flashcard Summary -->
+    <string name="flashcard_summary_title">Tổng Kết Phiên Học</string>
+    <string name="flashcard_summary_viewed_format">Đã xem: %d thẻ</string>
+    <string name="flashcard_summary_rated_format">Đã đánh giá: %d thẻ</string>
+    <string name="flashcard_summary_memorized_format">Đã thuộc: %d từ</string>
+    <string name="flashcard_summary_btn_home">Về trang chủ</string>
+    <string name="flashcard_summary_btn_retry">Học lại</string>
+
+    <!-- Quiz -->
+    <string name="quiz_setup_title">Cài Đặt Kiểm Tra</string>
+    <string name="quiz_setup_topic_label">Chủ đề</string>
+    <string name="quiz_setup_format_label">Hình thức</string>
+    <string name="quiz_setup_format_en_vi">Anh → Việt</string>
+    <string name="quiz_setup_format_vi_en">Việt → Anh</string>
+    <string name="quiz_setup_format_mixed">Hỗn hợp</string>
+    <string name="quiz_setup_count_label">Số câu hỏi</string>
+    <string name="quiz_setup_btn_start">Bắt đầu kiểm tra</string>
+    <string name="quiz_setup_not_enough_words">Chủ đề cần ít nhất 4 từ để tạo quiz.</string>
+    <string name="quiz_title">Kiểm Tra</string>
+    <string name="quiz_progress_format">Câu %1$d / %2$d</string>
+    <string name="quiz_question_en_vi">Từ trên có nghĩa là gì trong tiếng Việt?</string>
+    <string name="quiz_question_vi_en">Từ tiếng Anh nào có nghĩa là: \"%s\"?</string>
+    <string name="quiz_correct">Chính xác!</string>
+    <string name="quiz_wrong_format">Sai! Đáp án đúng: %s</string>
+    <string name="quiz_btn_next">Câu tiếp theo</string>
+    <string name="quiz_btn_finish">Hoàn thành</string>
+    <!-- Quiz Result -->
+    <string name="quiz_result_title">Kết Quả Kiểm Tra</string>
+    <string name="quiz_result_score_format">%1$d / %2$d câu đúng</string>
+    <string name="quiz_result_accuracy_format">Tỷ lệ chính xác: %d%%</string>
+    <string name="quiz_result_btn_review">Xem lại đáp án</string>
+    <string name="quiz_result_btn_retry">Làm lại</string>
+    <string name="quiz_result_btn_home">Về trang chủ</string>
+    <!-- Quiz Review -->
+    <string name="quiz_review_title">Xem Lại Đáp Án</string>
+    <string name="quiz_review_summary_format">Tỷ lệ chính xác: %1$d%% • Đúng %2$d • Sai %3$d</string>
+    <string name="quiz_review_filter_all">Tất cả</string>
+    <string name="quiz_review_filter_wrong">Câu sai</string>
+    <string name="quiz_review_filter_correct">Câu đúng</string>
+    <string name="quiz_review_your_answer">Bạn chọn</string>
+    <string name="quiz_review_correct_answer">Đáp án đúng</string>
+    <string name="quiz_review_correct_label">Đúng</string>
+    <string name="quiz_review_wrong_label">Chưa đúng</string>
+    <!-- Quiz History -->
+    <string name="quiz_history_title">Lịch Sử Kiểm Tra</string>
+    <string name="quiz_history_empty_title">Chưa có lịch sử</string>
+    <string name="quiz_history_empty_desc">Hãy làm quiz đầu tiên của bạn!</string>
+    <string name="quiz_history_score_format">%1$d/%2$d câu đúng (%3$d%%)</string>
+    <string name="phase4_no_filtered_answers">Không có câu hỏi phù hợp với bộ lọc.</string>
+
+    <!-- Review -->
+    <string name="review_title">Ôn Tập</string>
+    <string name="review_due_count_format">%d từ cần ôn hôm nay</string>
+    <string name="review_empty_title">Không có từ nào cần ôn</string>
+    <string name="review_empty_desc">Tuyệt vời! Bạn đã ôn xong tất cả. Hãy quay lại vào ngày mai.</string>
+    <string name="review_btn_start_format">Bắt đầu ôn %d từ</string>
+    <string name="review_session_title">Phiên Ôn Tập</string>
+    <string name="review_session_progress_format">%1$d / %2$d từ</string>
+    <string name="review_session_complete">Hoàn thành ôn tập!</string>
+
+    <!-- Statistics -->
+    <string name="stats_title">Thống Kê Học Tập</string>
+    <string name="stats_tab_week">Tuần này</string>
+    <string name="stats_tab_month">Tháng này</string>
+    <string name="stats_tab_all">Tất cả</string>
+    <string name="stats_streak_format">%d ngày liên tiếp</string>
+    <string name="stats_words_learned">Từ đã học</string>
+    <string name="stats_words_memorized">Đã thuộc</string>
+    <string name="stats_quiz_count">Bài kiểm tra</string>
+    <string name="stats_accuracy">Độ chính xác</string>
+    <string name="stats_activity_title">Hoạt động trong tuần</string>
+    <string name="stats_memory_title">Mức độ ghi nhớ</string>
+    <string name="stats_top_topics">Chủ đề học nhiều nhất</string>
+
+    <!-- Profile -->
+    <string name="profile_title">Cá Nhân</string>
+    <string name="profile_edit">Chỉnh sửa hồ sơ</string>
+    <string name="profile_daily_goal_format">Mục tiêu: %d từ/ngày</string>
+    <string name="profile_reminder_format">Nhắc nhở: %s</string>
+    <string name="profile_reminder_off">Nhắc nhở: Tắt</string>
+    <string name="profile_view_stats">Xem thống kê chi tiết</string>
+    <string name="profile_display_name_label">Tên hiển thị</string>
+    <string name="profile_daily_goal_label">Mục tiêu từ mới mỗi ngày</string>
+    <string name="profile_reminder_label">Nhắc nhở học tập</string>
+    <string name="profile_reminder_time_label">Giờ nhắc nhở</string>
+    <string name="profile_save">Lưu</string>
+
+    <!-- Common -->
+    <string name="btn_save">Lưu</string>
+    <string name="btn_cancel">Hủy</string>
+    <string name="btn_delete">Xóa</string>
+    <string name="btn_edit">Chỉnh sửa</string>
+    <string name="btn_retry">Thử lại</string>
+    <string name="btn_ok">OK</string>
+    <string name="btn_close">Đóng</string>
+
+    <!-- Dialogs -->
+    <string name="dialog_delete_topic_title">Xóa chủ đề?</string>
+    <string name="dialog_delete_topic_msg_format">Bạn có chắc chắn muốn xóa chủ đề \"%s\"? Thao tác này không thể hoàn tác.</string>
+    <string name="dialog_delete_vocab_title">Xóa từ vựng?</string>
+    <string name="dialog_delete_vocab_msg_format">Bạn có chắc chắn muốn xóa từ \"%s\"? Tiến độ học liên quan cũng sẽ bị xóa.</string>
+    <string name="dialog_delete_confirm">Xóa</string>
+    <string name="dialog_delete_cancel">Hủy</string>
+
+    <!-- Errors -->
+    <string name="error_generic">Đã xảy ra lỗi. Vui lòng thử lại.</string>
+    <string name="error_db">Lỗi cơ sở dữ liệu. Vui lòng khởi động lại ứng dụng.</string>
+    <string name="error_no_data">Không có dữ liệu</string>
+    <string name="error_tts_unavailable">Thiết bị không hỗ trợ phát âm tiếng Anh</string>
+
+    <!-- Notification -->
+    <string name="notification_channel_name">Nhắc nhở học tập</string>
+    <string name="notification_channel_desc">Thông báo nhắc nhở học từ vựng mỗi ngày</string>
+    <string name="notification_title">Đến giờ học rồi! 📚</string>
+    <string name="notification_body_format">Bạn có %d từ cần ôn hôm nay. Hãy dành 5 phút học nhé!</string>
+    <string name="notification_body_default">Hãy dành 5 phút học từ vựng hôm nay nhé!</string>
+
+    <!-- Days of week -->
+    <string name="day_mon">T2</string>
+    <string name="day_tue">T3</string>
+    <string name="day_wed">T4</string>
+    <string name="day_thu">T5</string>
+    <string name="day_fri">T6</string>
+    <string name="day_sat">T7</string>
+    <string name="day_sun">CN</string>
+    <string name="shell_topics_summary">Chọn một chủ đề để bắt đầu học từ vựng</string>
+    <string name="shell_home_summary">Xin chào, %1$s!\nCó %2$d từ vựng trong thư viện.</string>
+    <string name="shell_home_progress">Đã học %1$d từ · Đã thuộc %2$d từ</string>
+    <string name="shell_home_due">Từ đến hạn ôn: %1$d</string>
+    <string name="shell_review_section">Từ cần ôn</string>
+    <string name="shell_profile_section">Mục tiêu học tập</string>
+    <string name="shell_profile_stats">Đã học: %1$d từ · Đã thuộc: %2$d từ</string>
+    <string name="phase2_back">← Quay lại</string>
+    <string name="phase2_add_word">Thêm từ vựng</string>
+    <string name="phase2_no_search_results">Không tìm thấy kết quả phù hợp</string>
+    <string name="phase2_topic_progress">Đã thuộc %1$d / %2$d từ</string>
+    <string name="phase2_topic_has_words">Chủ đề còn từ vựng. Hãy xóa từ trước.</string>
+    <string name="phase2_duplicate_topic">Tên chủ đề này đã tồn tại</string>
+    <string name="phase2_missing_topic">Chủ đề không còn tồn tại. Hãy quay lại danh sách.</string>
+    <string name="phase2_icon_book">📚 Sách</string>
+    <string name="phase2_icon_chat">💬 Hội thoại</string>
+    <string name="phase2_icon_travel">✈️ Du lịch</string>
+    <string name="phase2_icon_computer">💻 Công nghệ</string>
+    <string name="phase2_icon_food">🍽️ Ẩm thực</string>
+    <string name="phase2_icon_star">⭐ Yêu thích</string>
+    <string name="phase2_color_indigo">Chàm</string>
+    <string name="phase2_color_cyan">Xanh lam</string>
+    <string name="phase2_color_teal">Xanh ngọc</string>
+    <string name="phase2_color_brown">Nâu</string>
+    <string name="phase2_color_red">Đỏ</string>
+    <string name="phase2_color_purple">Tím</string>
+    <!-- Phase 5 -->
+    <string name="phase5_start_review">Bắt đầu ôn tập</string>
+    <string name="phase5_review_rule">Lịch ôn mặc định: Quên rồi sau 1 ngày, Hơi nhớ sau 3 ngày, Đã thuộc sau 7 ngày. Bạn có thể điều chỉnh trong hồ sơ.</string>
+    <string name="phase5_goal_progress">Từ mới hôm nay: %1$d / %2$d</string>
+    <string name="phase5_home_metrics">Đã học: %1$d • Đã thuộc: %2$d • Đến hạn: %3$d\nQuiz: %4$d • Độ chính xác: %5$d%% • Chuỗi học: %6$d ngày</string>
+    <string name="phase5_stats_summary">Đã học: %1$d • Đã thuộc: %2$d\nQuiz: %3$d • Độ chính xác: %4$d%%\nChuỗi học: %5$d ngày</string>
+    <string name="phase5_select_profile">Chọn hồ sơ này</string>
+    <string name="phase6_profile_picker_label">Hồ sơ trên thiết bị</string>
+    <string name="phase5_new_profile">Tạo hồ sơ mới</string>
+    <string name="phase5_profile_selected">Đã chuyển hồ sơ.</string>
+    <string name="phase5_profile_saved">Đã lưu hồ sơ.</string>
+    <string name="phase5_profile_invalid">Nhập tên và mục tiêu từ 1 đến 100.</string>
+    <string name="phase5_reminder_time_value">Giờ nhắc học: %s</string>
+    <string name="phase5_reminder_explain">Thông báo nhắc học hằng ngày có thể đến muộn vài phút. Quyền thông báo có thể tắt trong cài đặt hệ thống.</string>
+    <string name="phase5_notification_denied">Chưa được cấp quyền thông báo. Bạn vẫn có thể học bình thường.</string>
+    <string name="phase5_notification_enabled">Đã bật thông báo nhắc học.</string>
+    <string name="phase5_intervals_title">Điều chỉnh lịch ôn (1 đến 30 ngày)</string>
+    <string name="phase5_forgot_interval">Quên rồi: số ngày chờ</string>
+    <string name="phase5_hard_interval">Hơi nhớ: số ngày chờ</string>
+    <string name="phase5_remembered_interval">Đã thuộc: số ngày chờ</string>
+    <string name="phase5_intervals_invalid">Mỗi khoảng ôn phải từ 1 đến 30 ngày.</string>
+    <string name="phase5_schedule_note">Quên rồi, Hơi nhớ và Đã thuộc sẽ hẹn ôn theo số ngày trong hồ sơ của bạn.</string>
+    <!-- Stitch UI additions -->
+    <string name="brand_overline">LEXILEARN</string>
+    <string name="splash_feature_pill">Ôn tập thông minh • Lưu trữ Offline</string>
+    <string name="home_streak_subtitle_good">Hãy duy trì thói quen học mỗi ngày!</string>
+    <string name="home_streak_subtitle_start">Học 1 từ hôm nay để bắt đầu chuỗi ngày học!</string>
+    <string name="home_goal_subtitle">Tiến độ cá nhân hóa</string>
+    <string name="home_goal_percent_format">%d%%</string>
+    <string name="home_quick_actions_count">4 HOẠT ĐỘNG</string>
+    <string name="home_action_quiz_subtitle">Làm bài kiểm tra</string>
+    <string name="home_topic_progress_label">Tiến độ</string>
+    <string name="home_recent_word_fallback">Chọn một chủ đề để bắt đầu học từ mới</string>
+    <string name="home_recent_quiz_shortcut">Lịch sử kiểm tra</string>
+    <string name="topics_subtitle">Quản lý bộ từ vựng cá nhân và ôn tập</string>
+    <string name="topic_detail_words_count_format">%d từ vựng</string>
+    <string name="topic_detail_legend_memorized">%d Đã thuộc</string>
+    <string name="topic_detail_legend_learning">%d Đang ôn</string>
+    <string name="topic_detail_legend_new">%d Chưa học</string>
+    <string name="topic_form_preview_label">XEM TRƯỚC HIỂN THỊ</string>
+    <string name="topic_form_preview_live">● Trực tiếp</string>
+    <string name="topic_form_preview_default_name">Chủ đề mới</string>
+    <string name="topic_form_preview_default_desc">Mô tả ngắn về bộ từ vựng của bạn.</string>
+    <string name="topic_form_char_counter_format">%d/160</string>
+    <string name="vocab_detail_breadcrumb_format">Bộ từ vựng: %s</string>
+    <string name="vocab_detail_speak_btn">Nghe phát âm tiếng Anh</string>
+    <string name="vocab_detail_vietnamese_tag">TIẾNG VIỆT</string>
+    <string name="vocab_detail_btn_learning">Chuyển sang đang ôn</string>
+    <string name="flashcard_meaning_header">Ý NGHĨA TIẾNG VIỆT</string>
+    <string name="flashcard_opened_label">Đã mở</string>
+    <string name="flashcard_rate_prompt">Đánh giá khả năng nhớ từ</string>
+    <string name="flashcard_days_format">%d ngày</string>
+    <string name="quiz_review_overview_label">KẾT QUẢ TỔNG QUAN</string>
+    <string name="quiz_review_accuracy_label">Tỷ lệ chính xác: %d%%</string>
+    <string name="quiz_review_counts_pill">Đúng %1$d • Sai %2$d</string>
+    <string name="quiz_review_filter_all_count">Tất cả (%d)</string>
+    <string name="quiz_review_filter_wrong_count">Câu sai (%d)</string>
+    <string name="quiz_review_filter_correct_count">Câu đúng (%d)</string>
+    <string name="quiz_review_question_index_format">Câu %d</string>
+    <string name="quiz_review_selected_pill">Đã chọn</string>
+    <string name="quiz_review_correct_pill">Đáp án đúng</string>
+    <string name="quiz_review_your_correct_pill">Bạn chọn</string>
+    <string name="quiz_review_done">Hoàn thành</string>
+    <string name="stats_streak_headline_format">%d Ngày liên tiếp!</string>
+    <string name="stats_streak_sub">Duy trì thói quen học mỗi ngày để nhớ lâu hơn.</string>
+    <string name="stats_weekly_goal_format">Mục tiêu: %d từ / ngày</string>
+    <string name="stats_weekly_max_format">Cao nhất: %d từ</string>
+    <string name="stats_memory_subtitle">Phân bổ trạng thái từ vựng hiện tại</string>
+    <string name="stats_total_words_label">từ tổng</string>
+    <string name="stats_top_topics_subtitle">Xếp hạng theo số từ đã thuộc</string>
+    <string name="stats_accuracy_label">Độ chính xác Quiz</string>
+    <string name="stats_quiz_score_format">%1$d / %2$d câu</string>
+    <string name="stats_total_ratio_format">%d%% tổng từ</string>
+    <string name="profile_reminder_status_on">Nhắc học: %s</string>
+    <string name="profile_reminder_status_off">Nhắc học: Tắt</string>
+    <string name="profile_open_settings">Cài đặt hồ sơ &amp; Nhắc học</string>
+    <string name="profile_open_onboarding">Xem lại giới thiệu</string>
+</resources>

@@ -1,0 +1,93 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Base.Theme.LexiLearn" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/indigo_500</item>
+        <item name="colorPrimaryDark">@color/indigo_700</item>
+        <item name="colorPrimaryVariant">@color/indigo_700</item>
+        <item name="colorSecondary">@color/indigo_400</item>
+        <item name="colorSecondaryVariant">@color/indigo_600</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSurface">@color/color_surface</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="android:colorBackground">@color/color_background</item>
+        <item name="colorError">@color/color_error</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <style name="Theme.LexiLearn" parent="Base.Theme.LexiLearn" />
+
+    <!-- Splash — no animation -->
+    <style name="Theme.LexiLearn.Splash" parent="Base.Theme.LexiLearn">
+        <item name="android:windowBackground">@color/splash_gradient_start</item>
+    </style>
+
+    <!-- AppBar / Toolbar -->
+    <style name="Widget.LexiLearn.Toolbar" parent="Widget.MaterialComponents.Toolbar.Primary">
+        <item name="android:background">@color/white</item>
+        <item name="titleTextColor">@color/text_primary</item>
+        <item name="subtitleTextColor">@color/text_secondary</item>
+    </style>
+
+    <!-- Cards -->
+    <style name="Widget.LexiLearn.Card" parent="Widget.MaterialComponents.CardView">
+        <item name="cardCornerRadius">@dimen/card_corner_radius</item>
+        <item name="cardElevation">@dimen/card_elevation</item>
+        <item name="cardBackgroundColor">@color/color_card_bg</item>
+    </style>
+
+    <!-- Buttons -->
+    <style name="Widget.LexiLearn.Button.Primary" parent="Widget.MaterialComponents.Button">
+        <item name="backgroundTint">@color/color_primary</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="cornerRadius">@dimen/btn_corner_radius</item>
+        <item name="android:minHeight">@dimen/btn_height</item>
+    </style>
+
+    <style name="Widget.LexiLearn.Button.Outlined" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="strokeColor">@color/color_primary</item>
+        <item name="android:textColor">@color/color_primary</item>
+        <item name="cornerRadius">@dimen/btn_corner_radius</item>
+        <item name="android:minHeight">@dimen/btn_height</item>
+    </style>
+
+    <style name="Widget.LexiLearn.Button.Text" parent="Widget.MaterialComponents.Button.TextButton">
+        <item name="android:textColor">@color/color_primary</item>
+    </style>
+
+    <!-- Status chips -->
+    <style name="Widget.LexiLearn.Chip.New" parent="Widget.MaterialComponents.Chip.Choice">
+        <item name="chipBackgroundColor">@color/status_new_bg</item>
+        <item name="android:textColor">@color/status_new</item>
+    </style>
+
+    <style name="Widget.LexiLearn.Chip.Learning" parent="Widget.MaterialComponents.Chip.Choice">
+        <item name="chipBackgroundColor">@color/status_learning_bg</item>
+        <item name="android:textColor">@color/status_learning</item>
+    </style>
+
+    <style name="Widget.LexiLearn.Chip.Memorized" parent="Widget.MaterialComponents.Chip.Choice">
+        <item name="chipBackgroundColor">@color/status_memorized_bg</item>
+        <item name="android:textColor">@color/status_memorized</item>
+    </style>
+
+    <!-- Section headers -->
+    <style name="TextAppearance.LexiLearn.SectionTitle" parent="TextAppearance.MaterialComponents.Subtitle1">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">@dimen/text_title</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.LexiLearn.EnglishWord" parent="TextAppearance.MaterialComponents.Headline5">
+        <item name="android:textColor">@color/text_english</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.LexiLearn.Phonetic" parent="TextAppearance.MaterialComponents.Body1">
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:textStyle">italic</item>
+    </style>
+
+    <style name="TextAppearance.LexiLearn.Caption" parent="TextAppearance.MaterialComponents.Caption">
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
+</resources>

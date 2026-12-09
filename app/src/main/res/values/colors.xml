@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary Indigo palette -->
+    <color name="indigo_50">#E8EAF6</color>
+    <color name="indigo_100">#C5CAE9</color>
+    <color name="indigo_200">#9FA8DA</color>
+    <color name="indigo_300">#7986CB</color>
+    <color name="indigo_400">#5C6BC0</color>
+    <color name="indigo_500">#3F51B5</color>
+    <color name="indigo_600">#3949AB</color>
+    <color name="indigo_700">#303F9F</color>
+    <color name="indigo_800">#283593</color>
+    <color name="indigo_900">#1A237E</color>
+
+    <!-- Semantic colors -->
+    <color name="color_primary">#3F51B5</color>
+    <color name="color_primary_dark">#303F9F</color>
+    <color name="color_primary_light">#C5CAE9</color>
+    <color name="color_secondary">#5C6BC0</color>
+    <color name="color_on_primary">#FFFFFF</color>
+    <color name="color_surface">#FFFFFF</color>
+    <color name="color_background">#F5F5FA</color>
+    <color name="color_card_bg">#FFFFFF</color>
+
+    <!-- Status colors -->
+    <color name="color_success">#4CAF50</color>
+    <color name="color_success_light">#E8F5E9</color>
+    <color name="color_error">#F44336</color>
+    <color name="color_error_light">#FFEBEE</color>
+    <color name="color_warning">#FFC107</color>
+    <color name="color_warning_light">#FFF8E1</color>
+    <color name="color_info">#2196F3</color>
+    <color name="color_info_light">#E3F2FD</color>
+
+    <!-- Learning status colors -->
+    <color name="status_new">#9E9E9E</color>
+    <color name="status_new_bg">#F5F5F5</color>
+    <color name="status_learning">#FF9800</color>
+    <color name="status_learning_bg">#FFF3E0</color>
+    <color name="status_memorized">#4CAF50</color>
+    <color name="status_memorized_bg">#E8F5E9</color>
+
+    <!-- Text colors -->
+    <color name="text_primary">#1A1A2E</color>
+    <color name="text_secondary">#6B7080</color>
+    <color name="text_hint">#9E9E9E</color>
+    <color name="text_disabled">#BDBDBD</color>
+    <color name="text_on_dark">#FFFFFF</color>
+    <color name="text_english">#3F51B5</color>
+
+    <!-- Topic accent colors (for icon_name + color in topics table) -->
+    <color name="topic_indigo">#3F51B5</color>
+    <color name="topic_cyan">#00BCD4</color>
+    <color name="topic_teal">#009688</color>
+    <color name="topic_brown">#795548</color>
+    <color name="topic_red">#F44336</color>
+    <color name="topic_purple">#9C27B0</color>
+
+    <!-- Legacy -->
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Splash gradient -->
+    <color name="splash_gradient_start">#EEF0FB</color>
+    <color name="splash_gradient_end">#F5F5FA</color>
+
+    <!-- Bottom nav -->
+    <color name="bottom_nav_selected">#3F51B5</color>
+    <color name="bottom_nav_unselected">#9E9E9E</color>
+    <color name="bottom_nav_bg">#FFFFFF</color>
+
+    <!-- Divider -->
+    <color name="divider">#E0E0E0</color>
+    <color name="card_border">#E8EBF2</color>
+    <color name="soft_tile_bg">#F3F4FA</color>
+    <color name="rating_forgot_border">#FFCDD2</color>
+    <color name="rating_hard_border">#FFE082</color>
+    <color name="color_cyan_soft">#E0F7FA</color>
+    <color name="color_cyan_accent">#00838F</color>
+    <color name="color_amber_accent">#EF6C00</color>
+    <color name="color_green_text">#2E7D32</color>
+    <color name="color_red_text">#C62828</color>
+    <color name="shadow">#1A000000</color>
+</resources>
