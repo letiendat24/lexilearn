@@ -75,7 +75,7 @@ public final class ShellFragment extends Fragment {
     }
 
     private void loadDue(View view, long userId, int version) {
-        DatabaseExecutor.submit(() -> new LearningRepository(requireContext()).due(userId, System.currentTimeMillis()),
+        DatabaseExecutor.submit(() -> new LearningRepository(requireContext()).dueToday(userId, System.currentTimeMillis()),
                 (words, error) -> {
                     if (getView() != view || version != requestVersion) return;
                     TextView message = view.findViewById(R.id.shell_message);

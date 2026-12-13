@@ -75,7 +75,7 @@ public final class ReviewFragment extends Fragment {
         emptyCard.setVisibility(View.GONE);
         listHeader.setVisibility(View.GONE);
 
-        DatabaseExecutor.submit(() -> new LearningRepository(requireContext()).due(userId, System.currentTimeMillis()),
+        DatabaseExecutor.submit(() -> new LearningRepository(requireContext()).dueToday(userId, System.currentTimeMillis()),
                 (words, error) -> {
                     if (getView() != view || version != requestVersion) return;
                     loading.setVisibility(View.GONE);
