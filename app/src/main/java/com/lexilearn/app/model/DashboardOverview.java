@@ -10,7 +10,10 @@ public final class DashboardOverview {
     public final int learningWords;
     public final int newWords;
     public final boolean[] weekStudied;
+    /** Distinct words rated each day, including reviews; Monday to Sunday. */
     public final int[] weekCounts;
+    /** Words first rated on each day, for comparison with the daily goal. */
+    public final int[] weekNewCounts;
     public final long recentTopicId;
     public final String recentTopicName;
     public final String recentWordEnglish;
@@ -26,6 +29,7 @@ public final class DashboardOverview {
             int newWords,
             boolean[] weekStudied,
             int[] weekCounts,
+            int[] weekNewCounts,
             long recentTopicId,
             String recentTopicName,
             String recentWordEnglish,
@@ -39,6 +43,7 @@ public final class DashboardOverview {
         this.newWords = newWords;
         this.weekStudied = weekStudied;
         this.weekCounts = weekCounts;
+        this.weekNewCounts = weekNewCounts;
         this.recentTopicId = recentTopicId;
         this.recentTopicName = recentTopicName;
         this.recentWordEnglish = recentWordEnglish;

@@ -106,7 +106,7 @@ public final class ProfileFragment extends Fragment {
 
         // Bar Chart
         int maxDay = 0;
-        for (int c : overview.weekCounts) if (c > maxDay) maxDay = c;
+        for (int c : overview.weekNewCounts) if (c > maxDay) maxDay = c;
         ((TextView) view.findViewById(R.id.stats_weekly_goal_text)).setText(
                 getString(R.string.stats_weekly_goal_format, d.dailyGoal));
         ((TextView) view.findViewById(R.id.stats_weekly_max_pill)).setText(
@@ -116,13 +116,13 @@ public final class ProfileFragment extends Fragment {
                 getString(R.string.day_thu), getString(R.string.day_fri), getString(R.string.day_sat),
                 getString(R.string.day_sun)
         };
-        ((BarChartView) view.findViewById(R.id.stats_bar_chart)).setData(overview.weekCounts, dayLabels, d.dailyGoal);
+        ((BarChartView) view.findViewById(R.id.stats_bar_chart)).setData(overview.weekNewCounts, dayLabels, d.dailyGoal);
 
         // Donut Chart
         ((DonutChartView) view.findViewById(R.id.stats_donut_chart))
                 .setCounts(d.memorizedWords, overview.learningWords, overview.newWords);
         int learnPct = d.totalWords == 0 ? 0 : (int) (100L * overview.learningWords / d.totalWords);
-        int newPct = d.totalWords == 0 ? 0 : Math.max(0, 100 - memPct - learnPct);
+        int newPct = d.totalWords == 0 ? 0 : (int) (100L * overview.newWords / d.totalWords);
         ((TextView) view.findViewById(R.id.stats_legend_memorized)).setText(
                 String.format(Locale.getDefault(), "● %s: %d (%d%%)", getString(R.string.topic_detail_memorized), d.memorizedWords, memPct));
         ((TextView) view.findViewById(R.id.stats_legend_learning)).setText(

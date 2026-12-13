@@ -16,14 +16,15 @@
     <string name="onboarding_finish">Bắt đầu →</string>
 
     <string name="onboarding_page1_title">Học từ vựng theo chủ đề đa dạng</string>
-    <string name="onboarding_page1_desc">Hơn 50+ bộ từ vựng thông dụng từ giao tiếp hàng ngày, du lịch, công nghệ đến luyện thi TOEIC/IELTS với phương pháp khoa học.</string>
+    <string name="onboarding_page1_desc">Khám phá các chủ đề giao tiếp, du lịch, công nghệ và ẩm thực. Tạo chủ đề, thêm từ và học ngay cả khi không có mạng.</string>
     <string name="onboarding_page2_title">Flashcard thông minh</string>
     <string name="onboarding_page2_desc">Học từng từ, lật thẻ xem nghĩa và ví dụ. Đánh dấu mức độ ghi nhớ để hệ thống lên lịch ôn tập phù hợp.</string>
-    <string name="onboarding_page3_title">Quiz &amp; Thống kê</string>
-    <string name="onboarding_page3_desc">Kiểm tra bản thân với quiz trắc nghiệm 4 lựa chọn. Theo dõi tiến độ học tập và chuỗi ngày học liên tiếp.</string>
+    <string name="onboarding_page3_title">Kiểm tra và theo dõi tiến bộ</string>
+    <string name="onboarding_page3_desc">Luyện trắc nghiệm với 4 lựa chọn. Đặt mục tiêu từ mới mỗi ngày, theo dõi biểu đồ và duy trì chuỗi ngày học bằng flashcard hoặc ôn tập.</string>
+    <string name="onboarding_page_count">Trang %1$d / %2$d</string>
 
     <string name="onboarding_feature_topics">Chủ đề sinh động</string>
-    <string name="onboarding_feature_topics_desc">Hình ảnh minh họa &amp; phiên âm IPA chuẩn.</string>
+    <string name="onboarding_feature_topics_desc">Nghĩa tiếng Việt, phiên âm và ví dụ cho từng từ.</string>
     <string name="onboarding_feature_flashcard">Flashcard thông minh</string>
     <string name="onboarding_feature_flashcard_desc">Lật thẻ, đánh giá mức độ ghi nhớ và ôn tập đúng lúc.</string>
     <string name="onboarding_feature_quiz">Quiz &amp; Thống kê</string>
@@ -221,7 +222,7 @@
     <string name="stats_words_memorized">Đã thuộc</string>
     <string name="stats_quiz_count">Bài kiểm tra</string>
     <string name="stats_accuracy">Độ chính xác</string>
-    <string name="stats_activity_title">Hoạt động trong tuần</string>
+    <string name="stats_activity_title">Từ mới trong tuần</string>
     <string name="stats_memory_title">Mức độ ghi nhớ</string>
     <string name="stats_top_topics">Chủ đề học nhiều nhất</string>
 
@@ -329,7 +330,7 @@
     <string name="splash_feature_pill">Ôn tập thông minh • Lưu trữ Offline</string>
     <string name="home_streak_subtitle_good">Hãy duy trì thói quen học mỗi ngày!</string>
     <string name="home_streak_subtitle_start">Học 1 từ hôm nay để bắt đầu chuỗi ngày học!</string>
-    <string name="home_goal_subtitle">Tiến độ cá nhân hóa</string>
+    <string name="home_goal_subtitle">Số từ học lần đầu hôm nay</string>
     <string name="home_goal_percent_format">%d%%</string>
     <string name="home_quick_actions_count">4 HOẠT ĐỘNG</string>
     <string name="home_action_quiz_subtitle">Làm bài kiểm tra</string>
@@ -367,7 +368,7 @@
     <string name="quiz_review_done">Hoàn thành</string>
     <string name="stats_streak_headline_format">%d Ngày liên tiếp!</string>
     <string name="stats_streak_sub">Duy trì thói quen học mỗi ngày để nhớ lâu hơn.</string>
-    <string name="stats_weekly_goal_format">Mục tiêu: %d từ / ngày</string>
+    <string name="stats_weekly_goal_format">Mục tiêu: %d từ mới / ngày</string>
     <string name="stats_weekly_max_format">Cao nhất: %d từ</string>
     <string name="stats_memory_subtitle">Phân bổ trạng thái từ vựng hiện tại</string>
     <string name="stats_total_words_label">từ tổng</string>
@@ -379,4 +380,15 @@
     <string name="profile_reminder_status_off">Nhắc học: Tắt</string>
     <string name="profile_open_settings">Cài đặt hồ sơ &amp; Nhắc học</string>
     <string name="profile_open_onboarding">Xem lại giới thiệu</string>
+    <string name="dashboard_load_error">Chưa tải được dữ liệu học tập. Hãy thử lại.</string>
+    <string name="dashboard_retry">Thử lại</string>
+    <string name="home_goal_done_short">Đã hoàn thành</string>
+    <string name="home_topics_empty">Chưa có chủ đề — thêm chủ đề để bắt đầu</string>
+    <string name="home_open_statistics">Xem thống kê học tập</string>
+    <string name="study_day_description">%1$s: %2$s</string>
+    <string name="study_day_active">đã học</string>
+    <string name="study_day_inactive">chưa học</string>
+    <string name="chart_week_description">Từ học lần đầu trong tuần. Mục tiêu %d từ mới mỗi ngày.</string>
+    <string name="chart_day_description">%1$s: %2$d từ.</string>
+    <string name="chart_memory_description">Tổng %1$d từ: %2$d đã thuộc, %3$d đang ôn, %4$d chưa học.</string>
 </resources>
