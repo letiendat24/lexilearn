@@ -41,33 +41,43 @@ public final class QuizGenerator {
 
     public static int capacity(List<Word> words, String format) {
         validateFormat(format);
-        if (words.size() < 4) return 0;
-        int distinctMeanings = distinctMeanings(words).size();
-        if (EN_VI.equals(format)) return distinctMeanings >= 4 ? words.size() : 0;
-        int uniqueMeaningWords = 0;
-        Map<String, Integer> frequency = frequencies(words);
-        for (Word word : words) if (frequency.get(key(word.vietnamese)) == 1) uniqueMeaningWords++;
-        if (VI_EN.equals(format)) return uniqueMeaningWords;
-        return distinctMeanings >= 4 ? words.size() : uniqueMeaningWords;
+        return new Pool(words).eligible(format).size();
     }
 
     public static List<Question> generate(List<Word> words, int count, String format, Random random) {
-        int max = capacity(words, format);
-        if (count < 1 || count > max) throw new IllegalArgumentException("invalid_question_count");
-        Map<String, Integer> meaningFrequency = frequencies(words);
-        boolean canAskEnglishToVietnamese = distinctMeanings(words).size() >= 4;
-        List<Word> eligible = new ArrayList<>();
-        for (Word word : words) {
-            if (EN_VI.equals(format) || canAskEnglishToVietnamese && MIXED.equals(format)
-                    || meaningFrequency.get(key(word.vietnamese)) == 1) eligible.add(word);
-        }
+        validateFormat(format);
+        Pool pool = new Pool(words);
+        List<Word> eligible = pool.eligible(format);
+        if (count < 1 || count > eligible.size()) throw new IllegalArgumentException("invalid_question_count");
         Collections.shuffle(eligible, random);
+        // Reserve two different words so a mixed quiz includes both directions whenever possible.
+        boolean mixedPair = false;
+        if (MIXED.equals(format) && count >= 2) {
+            Word forward = null, reverse = null;
+            for (Word word : eligible) {
+                if (pool.canForward(word) && forward == null) forward = word;
+                if (pool.canReverse(word) && reverse == null) reverse = word;
+            }
+            if (forward != null && forward == reverse) {
+                for (Word word : eligible) {
+                    if (word != reverse && pool.canForward(word)) { forward = word; break; }
+                    if (word != forward && pool.canReverse(word)) { reverse = word; break; }
+                }
+            }
+            if (forward != null && reverse != null && forward != reverse) {
+                eligible.remove(forward); eligible.remove(reverse);
+                eligible.add(0, reverse); eligible.add(0, forward);
+                mixedPair = true;
+            }
+        }
         List<Question> result = new ArrayList<>();
         for (int i = 0; i < count; i++) {
             Word target = eligible.get(i);
-            boolean reverse = VI_EN.equals(format) || (MIXED.equals(format)
-                    && (!canAskEnglishToVietnamese ||
-                    meaningFrequency.get(key(target.vietnamese)) == 1 && random.nextBoolean()));
+            boolean reverse = VI_EN.equals(format);
+            if (MIXED.equals(format)) {
+                reverse = mixedPair && i < 2 ? i == 1
+                        : !pool.canForward(target) || pool.canReverse(target) && random.nextBoolean();
+            }
             String direction = reverse ? VI_EN : EN_VI;
             String answer = reverse ? target.english : target.vietnamese;
             Set<String> seen = new HashSet<>();
@@ -90,22 +100,34 @@ public final class QuizGenerator {
             result.add(new Question(target.id, direction, prompt,
                     options.toArray(new String[0]), options.indexOf(answer)));
         }
+        if (mixedPair) Collections.shuffle(result, random);
         return result;
     }
 
-    private static Set<String> distinctMeanings(List<Word> words) {
-        Set<String> values = new HashSet<>();
-        for (Word word : words) values.add(key(word.vietnamese));
-        return values;
-    }
+    private static final class Pool {
+        final List<Word> words;
+        final Map<String, Integer> english = new HashMap<>(), vietnamese = new HashMap<>();
 
-    private static Map<String, Integer> frequencies(List<Word> words) {
-        Map<String, Integer> counts = new HashMap<>();
-        for (Word word : words) {
-            String value = key(word.vietnamese);
-            counts.put(value, counts.containsKey(value) ? counts.get(value) + 1 : 1);
+        Pool(List<Word> words) {
+            this.words = words;
+            for (Word word : words) {
+                String en = key(word.english), vi = key(word.vietnamese);
+                english.put(en, english.containsKey(en) ? english.get(en) + 1 : 1);
+                vietnamese.put(vi, vietnamese.containsKey(vi) ? vietnamese.get(vi) + 1 : 1);
+            }
         }
-        return counts;
+
+        boolean canForward(Word word) { return vietnamese.size() >= 4 && english.get(key(word.english)) == 1; }
+        boolean canReverse(Word word) { return english.size() >= 4 && vietnamese.get(key(word.vietnamese)) == 1; }
+
+        List<Word> eligible(String format) {
+            List<Word> result = new ArrayList<>();
+            for (Word word : words) {
+                if (EN_VI.equals(format) ? canForward(word) : VI_EN.equals(format) ? canReverse(word)
+                        : canForward(word) || canReverse(word)) result.add(word);
+            }
+            return result;
+        }
     }
 
     private static void validateFormat(String format) {

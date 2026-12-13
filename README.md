@@ -26,11 +26,13 @@ Thanh điều hướng có bốn tab: **Trang chủ**, **Học từ**, **Ôn t�
 
 1. Vào **Học từ**, mở một chủ đề mẫu, tìm/lọc từ. Tạo một chủ đề, chọn biểu tượng và màu, thêm một từ, sửa từ rồi đóng/mở app để kiểm tra dữ liệu vẫn còn. Khi xóa, app yêu cầu xác nhận; chủ đề còn từ không thể xóa trực tiếp.
 2. Trong chi tiết chủ đề, mở **Flashcard**. Chạm thẻ để xem nghĩa/ví dụ, chuyển trước/sau, thử nút phát âm và đánh giá **Quên rồi / Hơi nhớ / Đã thuộc**. Màn hình cuối cho biết số thẻ đã xem và đã đánh giá. Phát âm dùng TextToSpeech của thiết bị; app báo nếu thiếu giọng hoặc dữ liệu tiếng Anh.
-3. Mở **Quiz** của chủ đề, chọn hướng Anh→Việt, Việt→Anh hoặc hỗn hợp và số câu hợp lệ. Hoàn thành bài để xem điểm, sau đó mở **Lịch sử kiểm tra** và **Xem lại đáp án**. Làm lại tạo một lượt mới. Lịch sử lưu bản chụp câu hỏi và bốn lựa chọn, nên vẫn xem được sau khi sửa hoặc xóa từ/chủ đề gốc.
+3. Mở **Quiz** của chủ đề, chọn hướng Anh→Việt, Việt→Anh hoặc hỗn hợp và số câu hợp lệ. Đồng hồ đếm thời gian từ lúc bắt đầu; hoàn thành bài để xem điểm và thời gian làm bài. Mở **Lịch sử kiểm tra**, dùng **Lọc theo chủ đề** hoặc **Tất cả chủ đề**, chọn bài để **Xem lại đáp án**. Nút thùng rác xóa từng bài; **Xóa toàn bộ lịch sử** xóa bài ở mọi chủ đề của hồ sơ hiện tại, kể cả khi đang lọc. Cả hai đều hỏi xác nhận. Làm lại tạo một lượt mới. Lịch sử lưu bản chụp câu hỏi và bốn lựa chọn, nên vẫn xem và lọc được sau khi sửa hoặc xóa từ/chủ đề gốc.
 4. Vào **Ôn tập** để xem từ đến hạn và bắt đầu phiên ôn. Đánh giá một từ sẽ cập nhật lịch ôn và lịch sử hoạt động. Quy tắc mặc định là **Quên rồi: 1 ngày; Hơi nhớ: 3 ngày; Đã thuộc: 7 ngày**. Có thể đổi ba khoảng này trong hồ sơ; đây là quy tắc cố định, không phải AI.
 5. Vào **Cá nhân** để sửa tên, mục tiêu từ mới mỗi ngày, giờ nhắc và các khoảng ôn; tạo/chọn hồ sơ khác để kiểm tra tiến độ, lịch sử quiz và thống kê tách riêng. Chủ đề và danh sách từ dùng chung trên thiết bị. Khi bật nhắc học, quyền thông báo có thể được hỏi trên Android 13 trở lên; từ chối quyền không chặn việc học.
 
 Trang chủ hiển thị tổng từ, tiến độ học, số từ đến hạn, kết quả quiz, chuỗi ngày học và mục tiêu từ mới hôm nay. Chuỗi ngày dùng ngày địa phương của thiết bị; thời điểm ôn và thời điểm làm quiz lưu dưới dạng UTC.
+
+Hướng dẫn code, thuật toán và demo phần **thành viên 4 — Quiz và lịch sử**: [docs/member-4-quiz.md](docs/member-4-quiz.md).
 
 ## Cấu trúc mã nguồn
 
@@ -48,22 +50,20 @@ Trang chủ hiển thị tổng từ, tiến độ học, số từ đến hạn
 
 SQLite hiện ở **version 4**, gồm bảy bảng: `users`, `topics`, `vocabulary`, `learning_progress`, `quiz_attempts`, `quiz_answers`, `study_events`. Foreign keys được bật trong `onConfigure`. Tiến độ học có khóa `(user_id, vocabulary_id)`. Một từ thuộc một chủ đề; cùng cách viết được phép xuất hiện ở nhiều chủ đề. Việc lưu một bài quiz hoàn thành và tất cả đáp án dùng một transaction. Migration v1→v2 thêm token riêng cho lượt quiz; v2→v3 thêm các khoảng ôn theo hồ sơ; v3→v4 thêm token chống tạo trùng hồ sơ khi màn hình được tạo lại. Các migration giữ bản ghi cũ.
 
-Xóa từ sẽ xóa tiến độ và hoạt động học gắn với từ đó, nên thống kê hoạt động có thể thay đổi. Khóa tham chiếu từ/chủ đề trong lịch sử quiz chuyển thành `NULL`, còn bản chụp nội dung quiz được giữ lại.
+Xóa từ sẽ xóa tiến độ và hoạt động học gắn với từ đó, nên thống kê hoạt động có thể thay đổi. Khóa tham chiếu từ/chủ đề trong lịch sử quiz chuyển thành `NULL`, còn bản chụp nội dung quiz được giữ lại. Xóa lịch sử quiz sẽ xóa cả đáp án của bài bằng `ON DELETE CASCADE` và cập nhật thống kê quiz; chỉ áp dụng cho hồ sơ hiện tại.
 
 ## Kiểm thử và giới hạn xác nhận
 
-Test logic nằm trong `app/src/test/`; test SQLite/instrumented nằm trong `app/src/androidTest/`. Các test hiện bao phủ sinh lựa chọn quiz, lịch ôn, streak, seed và khóa ngoại, CRUD, dữ liệu theo hồ sơ, lưu kết quả quiz và các migration. Có thể chạy từ Android Studio hoặc bằng lệnh Gradle ở trên.
+Test logic nằm trong `app/src/test/`; test SQLite/instrumented nằm trong `app/src/androidTest/`. Các test hiện bao phủ sinh lựa chọn quiz, lịch ôn, streak, seed và khóa ngoại, CRUD, dữ liệu theo hồ sơ, lưu/xóa kết quả quiz, các luồng giao diện quiz và các migration. Có thể chạy từ Android Studio hoặc bằng lệnh Gradle ở trên. Tác vụ instrumented test có thể gỡ/cài lại app trên máy ảo; dùng máy ảo test riêng hoặc sao lưu dữ liệu cần giữ trước khi chạy.
 
-Trong môi trường sandbox dùng để phát triển, **Gradle và ADB không khởi chạy được vì hệ thống chặn socket** (`FileLockContentionHandler` hoặc ADB smartsocket: `Operation not permitted`). Vì vậy chưa có xác nhận `assembleDebug`, lint, instrumented test hoặc chạy UI trên emulator tại đây. Kiểm tra thay thế đã thực hiện: 34 file XML parse được, `aapt2 compile` thành công, 30 file Java production biên dịch thủ công với Android 37 và các dependency đã cache, và **13/13 test JUnit local đạt**. Hãy chạy lại các lệnh Gradle và kiểm tra các luồng demo trên Android Studio trong môi trường có thể mở socket trước khi bàn giao APK.
+Đã xác nhận ngày 13/12/2026: build debug, **21/21 test JUnit local** và **22/22 test Android đạt** trên môi trường Windows có Android SDK 37. Các test giao diện quiz chạy trên máy ảo Medium Phone API 37 và tạo/dọn dữ liệu tạm theo hồ sơ; dữ liệu demo trên máy ảo được sao lưu trước lượt chạy. `lintDebug` đạt với **0 lỗi, 182 cảnh báo** trên toàn dự án. Báo cáo Gradle nằm trong `app/build/reports/tests/`, `app/build/reports/androidTests/connected/` và `app/build/reports/lint-results-debug.html`. Khi bàn giao, chạy lại các lệnh trên với SDK và máy ảo của nhóm.
 
-## Gợi ý phân công nhóm 5 người
+## Phân công nhóm 5 người
 
-Đây là gợi ý chia trách nhiệm nếu nhóm tiếp tục bảo trì, chưa phải phân công cho cá nhân cụ thể:
-
-1. Chủ đề, từ vựng, CRUD và tìm kiếm.
-2. Flashcard, TextToSpeech và tiến độ học.
-3. Sinh quiz, lưu bài làm, lịch sử và xem lại.
-4. SQLite schema, migration, repository và test dữ liệu.
-5. Ôn tập, thống kê, hồ sơ, nhắc học, tích hợp UI và QA.
+1. **Nhóm trưởng:** Chủ đề và từ vựng, CRUD, tìm kiếm/lọc, form thêm/sửa và TextToSpeech.
+2. **Thành viên 2:** SQLite, migration, đa hồ sơ và nhắc học bằng AlarmManager/Notification.
+3. **Thành viên 3:** Flashcard, tiến độ học, lịch ôn và lọc từ đến hạn.
+4. **Thành viên 4:** Sinh đề quiz, giao diện bốn đáp án, kết quả, lịch sử và xem lại câu đúng/sai.
+5. **Thành viên 5:** Dashboard, mục tiêu/streak, biểu đồ Canvas, onboarding và điều hướng chính.
 
 Mọi thay đổi schema nên đi qua `LexiDatabase` và có migration giữ dữ liệu cũ. Nhóm nên review chéo các thay đổi liên quan đến khóa ngoại, hồ sơ và lịch sử quiz.

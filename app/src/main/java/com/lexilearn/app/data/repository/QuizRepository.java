@@ -83,21 +83,35 @@ public final class QuizRepository {
     public List<QuizAttempt> history(long userId) {
         List<QuizAttempt> result = new ArrayList<>();
         try (Cursor cursor = helper.getReadableDatabase().rawQuery(
-                "SELECT id,topic_name,format,total_questions,correct_count,completed_at FROM quiz_attempts WHERE user_id=? ORDER BY completed_at DESC,id DESC",
+                "SELECT id,topic_name,format,total_questions,correct_count,started_at,completed_at FROM quiz_attempts WHERE user_id=? ORDER BY completed_at DESC,id DESC",
                 new String[]{String.valueOf(userId)})) {
             while (cursor.moveToNext()) result.add(new QuizAttempt(cursor.getLong(0),cursor.getString(1),
-                    cursor.getString(2),cursor.getInt(3),cursor.getInt(4),cursor.getString(5)));
+                    cursor.getString(2),cursor.getInt(3),cursor.getInt(4),cursor.getString(5),cursor.getString(6)));
         }
         return result;
     }
 
+    /** Foreign-key cascade removes the saved answers in the same atomic DELETE statement. */
+    public boolean delete(long attemptId, long userId) {
+        if (attemptId < 1 || userId < 1) throw new IllegalArgumentException("invalid_attempt");
+        return helper.getWritableDatabase().delete("quiz_attempts", "id=? AND user_id=?",
+                new String[]{String.valueOf(attemptId), String.valueOf(userId)}) > 0;
+    }
+
+    /** Clears every topic for one profile; the history UI's topic filter does not restrict this. */
+    public int deleteAll(long userId) {
+        if (userId < 1) throw new IllegalArgumentException("invalid_user");
+        return helper.getWritableDatabase().delete("quiz_attempts", "user_id=?",
+                new String[]{String.valueOf(userId)});
+    }
+
     public QuizAttempt attempt(long id, long userId) {
         try (Cursor cursor = helper.getReadableDatabase().rawQuery(
-                "SELECT id,topic_name,format,total_questions,correct_count,completed_at FROM quiz_attempts WHERE id=? AND user_id=?",
+                "SELECT id,topic_name,format,total_questions,correct_count,started_at,completed_at FROM quiz_attempts WHERE id=? AND user_id=?",
                 new String[]{String.valueOf(id),String.valueOf(userId)})) {
             if (!cursor.moveToFirst()) return null;
             return new QuizAttempt(cursor.getLong(0),cursor.getString(1),cursor.getString(2),
-                    cursor.getInt(3),cursor.getInt(4),cursor.getString(5));
+                    cursor.getInt(3),cursor.getInt(4),cursor.getString(5),cursor.getString(6));
         }
     }
 
