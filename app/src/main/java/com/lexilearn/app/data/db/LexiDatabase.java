@@ -77,7 +77,16 @@ public final class LexiDatabase extends SQLiteOpenHelper {
             {"friend","bạn bè","/frend/","She is my friend.","Cô ấy là bạn của tôi."},
             {"family","gia đình","/ˈfæməli/","My family is kind.","Gia đình tôi rất tốt bụng."},
             {"morning","buổi sáng","/ˈmɔːnɪŋ/","Good morning!","Chào buổi sáng!"},
-            {"question","câu hỏi","/ˈkwestʃən/","I have a question.","Tôi có một câu hỏi."}
+            {"question","câu hỏi","/ˈkwestʃən/","I have a question.","Tôi có một câu hỏi."},
+            {"goodbye","tạm biệt","/ɡʊdˈbaɪ/","Goodbye, see you tomorrow!","Tạm biệt, hẹn gặp lại bạn ngày mai!"},
+            {"sorry","xin lỗi","/ˈsɒri/","I am sorry for being late.","Tôi xin lỗi vì đã đến muộn."},
+            {"welcome","chào mừng","/ˈwelkəm/","Welcome to our house!","Chào mừng bạn đến nhà chúng tôi!"},
+            {"address","địa chỉ","/əˈdres/","What is your address?","Địa chỉ của bạn là gì?"},
+            {"conversation","hội thoại","/ˌkɒnvəˈseɪʃn/","We had a long conversation.","Chúng tôi đã có một cuộc hội thoại dài."},
+            {"pleasure","hân hạnh","/ˈpleʒə/","It is my pleasure to help you.","Rất hân hạnh được giúp đỡ bạn."},
+            {"opinion","ý kiến","/əˈpɪnjən/","In my opinion, this plan is good.","Theo ý kiến của tôi, kế hoạch này rất tốt."},
+            {"message","tin nhắn","/ˈmesɪdʒ/","Send me a message later.","Nhắn tin cho tôi sau nhé."},
+            {"advice","lời khuyên","/ədˈvaɪs/","Thank you for your advice.","Cảm ơn vì lời khuyên của bạn."}
         });
         seedTopic(db, "Du lịch", "Từ vựng thiết yếu khi đi du lịch", "travel", "#00BCD4", new String[][]{
             {"airport","sân bay","/ˈeəpɔːt/","The airport is busy.","Sân bay rất đông."},
@@ -85,7 +94,16 @@ public final class LexiDatabase extends SQLiteOpenHelper {
             {"hotel","khách sạn","/həʊˈtel/","The hotel is nearby.","Khách sạn ở gần đây."},
             {"passport","hộ chiếu","/ˈpɑːspɔːt/","Show your passport.","Hãy xuất trình hộ chiếu."},
             {"luggage","hành lý","/ˈlʌɡɪdʒ/","My luggage is heavy.","Hành lý của tôi nặng."},
-            {"journey","hành trình","/ˈdʒɜːni/","Enjoy your journey.","Chúc bạn có hành trình vui vẻ."}
+            {"journey","hành trình","/ˈdʒɜːni/","Enjoy your journey.","Chúc bạn có hành trình vui vẻ."},
+            {"flight","chuyến bay","/flaɪt/","Our flight lands at 5 PM.","Chuyến bay của chúng tôi hạ cánh lúc 5 giờ chiều."},
+            {"map","bản đồ","/mæp/","We need a city map.","Chúng tôi cần một bản đồ thành phố."},
+            {"destination","điểm đến","/ˌdestɪˈneɪʃn/","Japan is a popular destination.","Nhật Bản là một điểm đến phổ biến."},
+            {"souvenir","quà lưu niệm","/ˌsuːvəˈnɪə/","I bought a souvenir for my mom.","Tôi đã mua quà lưu niệm cho mẹ."},
+            {"tour","chuyến tham quan","/tʊə/","We took a guided tour of the city.","Chúng tôi tham gia chuyến tham quan thành phố."},
+            {"visa","thị thực","/ˈviːzə/","You need a visa to travel there.","Bạn cần có thị thực để du lịch đến đó."},
+            {"beach","bãi biển","/biːtʃ/","The beach is sunny and warm.","Bãi biển đầy nắng và ấm áp."},
+            {"guidebook","sách hướng dẫn","/ˈɡaɪdbʊk/","Read the guidebook before going.","Đọc sách hướng dẫn trước khi đi."},
+            {"reservation","sự đặt chỗ","/ˌrezəˈveɪʃn/","I made a hotel reservation online.","Tôi đã đặt phòng khách sạn trực tuyến."}
         });
         seedTopic(db, "Công nghệ", "Thuật ngữ máy tính và Internet", "computer", "#009688", new String[][]{
             {"computer","máy tính","/kəmˈpjuːtə/","I use a computer.","Tôi dùng máy tính."},
@@ -93,7 +111,16 @@ public final class LexiDatabase extends SQLiteOpenHelper {
             {"network","mạng","/ˈnetwɜːk/","The network is slow.","Mạng chạy chậm."},
             {"database","cơ sở dữ liệu","/ˈdeɪtəbeɪs/","The database stores words.","Cơ sở dữ liệu lưu các từ."},
             {"screen","màn hình","/skriːn/","The screen is bright.","Màn hình rất sáng."},
-            {"keyboard","bàn phím","/ˈkiːbɔːd/","This keyboard is new.","Bàn phím này mới."}
+            {"keyboard","bàn phím","/ˈkiːbɔːd/","This keyboard is new.","Bàn phím này mới."},
+            {"algorithm","thuật toán","/ˈælɡərɪðəm/","This algorithm is fast.","Thuật toán này rất nhanh."},
+            {"security","bảo mật","/sɪˈkjʊərəti/","Data security is important.","Bảo mật dữ liệu rất quan trọng."},
+            {"hardware","phần cứng","/ˈhɑːdweə/","The hardware needs an upgrade.","Phần cứng máy tính cần nâng cấp."},
+            {"internet","mạng internet","/ˈɪntənet/","The internet connection is fast.","Kết nối internet rất nhanh."},
+            {"application","ứng dụng","/ˌæplɪˈkeɪʃn/","Download the new mobile application.","Tải xuống ứng dụng di động mới."},
+            {"server","máy chủ","/ˈsɜːvə/","The server responds quickly.","Máy chủ phản hồi nhanh chóng."},
+            {"password","mật khẩu","/ˈpɑːswɜːd/","Keep your password secret.","Giữ mật khẩu của bạn bí mật."},
+            {"system","hệ thống","/ˈsɪstəm/","Operating system updates regularly.","Hệ thống điều hành cập nhật thường xuyên."},
+            {"cloud","đám mây","/klaʊd/","Save your files to the cloud.","Lưu các tệp của bạn lên đám mây."}
         });
         seedTopic(db, "Ẩm thực", "Món ăn và đồ uống thông dụng", "food", "#795548", new String[][]{
             {"bread","bánh mì","/bred/","I eat bread for breakfast.","Tôi ăn bánh mì vào bữa sáng."},
@@ -101,7 +128,50 @@ public final class LexiDatabase extends SQLiteOpenHelper {
             {"water","nước","/ˈwɔːtə/","Please drink water.","Hãy uống nước."},
             {"coffee","cà phê","/ˈkɒfi/","She likes coffee.","Cô ấy thích cà phê."},
             {"vegetable","rau","/ˈvedʒtəbl/","Eat more vegetables.","Hãy ăn nhiều rau hơn."},
-            {"fruit","trái cây","/fruːt/","Fruit is healthy.","Trái cây tốt cho sức khỏe."}
+            {"fruit","trái cây","/fruːt/","Fruit is healthy.","Trái cây tốt cho sức khỏe."},
+            {"restaurant","nhà hàng","/ˈrestrɒnt/","Let us eat at this restaurant.","Hãy cùng ăn ở nhà hàng này."},
+            {"delicious","ngon miệng","/dɪˈlɪʃəs/","This soup is delicious.","Món súp này rất ngon."},
+            {"breakfast","bữa sáng","/ˈbrekfəst/","Breakfast is an important meal.","Bữa sáng là bữa ăn quan trọng."},
+            {"dessert","món tráng miệng","/dɪˈzɜːt/","We ordered ice cream for dessert.","Chúng tôi đặt kem cho món tráng miệng."},
+            {"recipe","công thức","/ˈresəpi/","Follow the recipe to cook pizza.","Làm theo công thức để nấu pizza."},
+            {"beverage","đồ uống","/ˈbevərɪdʒ/","Cold beverage is refreshing in summer.","Đồ uống lạnh rất sảng khoái vào mùa hè."},
+            {"chef","đầu bếp","/ʃef/","The chef prepares excellent steak.","Đầu bếp chuẩn bị món bít tết tuyệt vời."},
+            {"flavor","hương vị","/ˈfleɪvə/","This cake has a rich chocolate flavor.","Bánh này có hương vị socola đậm đà."},
+            {"dinner","bữa tối","/ˈdɪnə/","They invited us for dinner.","Họ đã mời chúng tôi đến ăn tối."}
+        });
+        seedTopic(db, "Kinh doanh & Công sở", "Từ vựng làm việc và giao tiếp doanh nghiệp", "star", "#F44336", new String[][]{
+            {"meeting","cuộc họp","/ˈmiːtɪŋ/","The meeting starts at 9 AM.","Cuộc họp bắt đầu lúc 9 giờ sáng."},
+            {"contract","hợp đồng","/ˈkɒntrækt/","Please sign the contract.","Vui lòng ký hợp đồng."},
+            {"deadline","hạn chót","/ˈdedlaɪn/","We must meet the deadline.","Chúng ta phải kịp hạn chót."},
+            {"salary","mức lương","/ˈsæləri/","He negotiates a higher salary.","Anh ấy thương lượng mức lương cao hơn."},
+            {"strategy","chiến lược","/ˈstrætədʒi/","Our marketing strategy works well.","Chiến lược tiếp thị của chúng tôi hoạt động tốt."},
+            {"schedule","lịch trình","/ˈʃedjuːl/","Check your schedule for today.","Kiểm tra lịch trình hôm nay của bạn."},
+            {"manager","quản lý","/ˈmænɪdʒə/","She is a capable manager.","Cô ấy là một nhà quản lý giỏi."},
+            {"project","dự án","/ˈprɒdʒekt/","The new project begins next week.","Dự án mới bắt đầu vào tuần tới."},
+            {"company","công ty","/ˈkʌmpəni/","She works for a global company.","Cô ấy làm việc cho một công ty toàn cầu."},
+            {"revenue","doanh thu","/ˈrevənjuː/","The company revenue increased this year.","Doanh thu công ty tăng trong năm nay."},
+            {"employee","nhân viên","/ɪmˈplɔɪiː/","The employee was promoted.","Nhân viên đã được thăng chức."},
+            {"promotion","thăng tiến","/prəˈməʊʃn/","Congratulations on your promotion!","Chúc mừng sự thăng tiến của bạn!"},
+            {"investment","đầu tư","/ɪnˈvestmənt/","Smart investment brings profit.","Đầu tư thông minh mang lại lợi nhuận."},
+            {"negotiation","thương lượng","/nɪˌɡəʊʃiˈeɪʃn/","The negotiation was successful.","Cuộc thương lượng đã thành công."},
+            {"proposal","đề xuất","/prəˈpəʊzl/","Submit your business proposal.","Nộp đề xuất kinh doanh của bạn."}
+        });
+        seedTopic(db, "Giáo dục & Học thuật", "Từ vựng về học tập và nghiên cứu", "book", "#9C27B0", new String[][]{
+            {"library","thư viện","/ˈlaɪbrəri/","I study at the library.","Tôi học ở thư viện."},
+            {"knowledge","kiến thức","/ˈnɒlɪdʒ/","Books provide knowledge.","Sách mang lại kiến thức."},
+            {"research","nghiên cứu","/rɪˈsɜːtʃ/","She is doing scientific research.","Cô ấy đang làm nghiên cứu khoa học."},
+            {"certificate","chứng chỉ","/səˈtɪfɪkət/","I received a language certificate.","Tôi đã nhận được chứng chỉ ngoại ngữ."},
+            {"university","trường đại học","/ˌjuːnɪˈvɜːsəti/","He attends a famous university.","Anh ấy học một trường đại học nổi tiếng."},
+            {"exam","kỳ thi","/ɪɡˈzæm/","Students prepare for the final exam.","Học sinh chuẩn bị cho kỳ thi học kỳ."},
+            {"teacher","giáo viên","/ˈtiːtʃə/","The teacher explains clearly.","Giáo viên giải thích rất rõ ràng."},
+            {"student","học sinh","/ˈstjuːdnt/","She is a hardworking student.","Cô ấy là một học sinh chăm chỉ."},
+            {"scholarship","học bổng","/ˈskɒləʃɪp/","She won a full scholarship.","Cô ấy nhận được học bổng toàn phần."},
+            {"graduation","lễ tốt nghiệp","/ˌɡrædʒuˈeɪʃn/","Graduation day was unforgettable.","Ngày lễ tốt nghiệp thật đáng nhớ."},
+            {"subject","môn học","/ˈsʌbdʒɪkt/","Mathematics is my favorite subject.","Toán học là môn học yêu thích của tôi."},
+            {"lecture","bài giảng","/ˈlektʃə/","The professor gave an inspiring lecture.","Giáo sư đã có bài giảng đầy cảm hứng."},
+            {"diploma","bằng cấp","/dɪˈpləʊmə/","He received his high school diploma.","Anh ấy đã nhận bằng tốt nghiệp cấp ba."},
+            {"assignment","bài tập","/əˈsaɪnmənt/","Complete the homework assignment.","Hoàn thành bài tập về nhà."},
+            {"education","nền giáo dục","/ˌedʒuˈkeɪʃn/","Education opens doors to the future.","Giáo dục mở ra cánh cửa tương lai."}
         });
     }
 
