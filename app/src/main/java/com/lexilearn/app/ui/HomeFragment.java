@@ -1,7 +1,10 @@
 package com.lexilearn.app.ui;
 
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.speech.tts.TextToSpeech;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -21,6 +24,7 @@ import com.google.android.material.progressindicator.LinearProgressIndicator;
 import com.lexilearn.app.MainActivity;
 import com.lexilearn.app.R;
 import com.lexilearn.app.data.repository.DashboardRepository;
+import com.lexilearn.app.domain.ReviewSchedule;
 import com.lexilearn.app.model.Dashboard;
 import com.lexilearn.app.model.DashboardOverview;
 import com.lexilearn.app.model.Topic;
@@ -36,7 +40,19 @@ public final class HomeFragment extends Fragment {
     private boolean ttsReady;
     private String recentSpeakWord = "";
     private long primaryTopicId = -1;
+    private long quizTopicId = -1;
     private int dueCount;
+    private boolean ready;
+    private String loadedDate;
+    private final Handler dateHandler = new Handler(Looper.getMainLooper());
+    private final Runnable checkDate = new Runnable() {
+        @Override public void run() {
+            if (getView() == null || !isResumed()) return;
+            if (loadedDate != null && !loadedDate.equals(ReviewSchedule.localStudyDate(System.currentTimeMillis())))
+                load(getView());
+            dateHandler.postDelayed(this, 30_000L);
+        }
+    };
 
     @Nullable @Override public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         return inflater.inflate(R.layout.fragment_home, container, false);
@@ -45,6 +61,9 @@ public final class HomeFragment extends Fragment {
     @Override public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         RecyclerView topicsList = view.findViewById(R.id.home_topics_list);
         topicsList.setLayoutManager(new LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false));
+        view.findViewById(R.id.home_retry).setOnClickListener(v -> load(view));
+        view.findViewById(R.id.home_topics_empty).setOnClickListener(v -> switchTab(R.id.nav_topics));
+        view.findViewById(R.id.home_stats_button).setOnClickListener(v -> switchTab(R.id.nav_profile));
 
         view.findViewById(R.id.home_btn_notifications).setOnClickListener(v ->
                 startActivity(new Intent(requireContext(), ProfileActivity.class)));
@@ -57,39 +76,56 @@ public final class HomeFragment extends Fragment {
 
         view.findViewById(R.id.action_learn_new).setOnClickListener(v -> switchTab(R.id.nav_topics));
         view.findViewById(R.id.action_flashcard).setOnClickListener(v -> {
+            if (!ready) return;
             if (primaryTopicId > 0) startActivity(FlashcardActivity.intent(requireContext(), primaryTopicId));
             else switchTab(R.id.nav_topics);
         });
         view.findViewById(R.id.action_quiz).setOnClickListener(v -> {
-            if (primaryTopicId > 0) startActivity(QuizActivity.intent(requireContext(), primaryTopicId));
+            if (!ready) return;
+            if (quizTopicId > 0) startActivity(QuizActivity.intent(requireContext(), quizTopicId));
             else switchTab(R.id.nav_topics);
         });
         view.findViewById(R.id.action_review).setOnClickListener(v -> {
+            if (!ready) return;
             if (dueCount > 0) startActivity(FlashcardActivity.dueIntent(requireContext()));
             else switchTab(R.id.nav_review);
         });
 
         view.findViewById(R.id.home_recent_continue).setOnClickListener(v -> {
+            if (!ready) return;
             if (primaryTopicId > 0) startActivity(FlashcardActivity.intent(requireContext(), primaryTopicId));
             else switchTab(R.id.nav_topics);
         });
         view.findViewById(R.id.home_recent_speak).setOnClickListener(v -> speakRecent());
 
+        ttsReady = false;
         tts = new TextToSpeech(requireContext().getApplicationContext(), status -> {
-            if (!isAdded()) return;
+            if (getView() != view) return;
             if (status == TextToSpeech.SUCCESS && tts != null) {
                 int res = tts.setLanguage(Locale.ENGLISH);
                 ttsReady = res != TextToSpeech.LANG_MISSING_DATA && res != TextToSpeech.LANG_NOT_SUPPORTED;
             }
+            view.findViewById(R.id.home_recent_speak).setEnabled(ttsReady && !recentSpeakWord.isEmpty());
         });
     }
 
     @Override public void onResume() {
         super.onResume();
         if (getView() != null) load(getView());
+        dateHandler.removeCallbacks(checkDate);
+        dateHandler.postDelayed(checkDate, 30_000L);
+    }
+
+    @Override public void onPause() {
+        dateHandler.removeCallbacks(checkDate);
+        if (tts != null) tts.stop();
+        super.onPause();
     }
 
     @Override public void onDestroyView() {
+        requestVersion++;
+        dateHandler.removeCallbacks(checkDate);
+        ttsReady = false;
         if (tts != null) {
             tts.stop();
             tts.shutdown();
@@ -105,16 +141,29 @@ public final class HomeFragment extends Fragment {
         TextView errorView = view.findViewById(R.id.home_error);
         loading.setVisibility(View.VISIBLE);
         errorView.setVisibility(View.GONE);
-        DatabaseExecutor.submit(() -> new DashboardRepository(requireContext()).getOverview(userId), (overview, error) -> {
-            if (getView() != view || version != requestVersion) return;
+        view.findViewById(R.id.home_retry).setVisibility(View.GONE);
+        setReady(view, false);
+        long nowMillis = System.currentTimeMillis();
+        Context app = requireContext().getApplicationContext();
+        DatabaseExecutor.submit(() -> new DashboardRepository(app).getOverview(userId, nowMillis), (overview, error) -> {
+            if (getView() != view || version != requestVersion || UserSession.id(app) != userId) return;
             loading.setVisibility(View.GONE);
             if (error != null) {
-                errorView.setText(R.string.error_db);
+                errorView.setText(R.string.dashboard_load_error);
                 errorView.setVisibility(View.VISIBLE);
+                view.findViewById(R.id.home_retry).setVisibility(View.VISIBLE);
                 return;
             }
+            loadedDate = ReviewSchedule.localStudyDate(nowMillis);
             bind(view, overview);
+            setReady(view, true);
         });
+    }
+
+    private void setReady(View view, boolean value) {
+        ready = value;
+        int[] actions = {R.id.action_flashcard, R.id.action_quiz, R.id.action_review, R.id.home_recent_continue};
+        for (int id : actions) view.findViewById(id).setEnabled(value);
     }
 
     private void bind(View view, DashboardOverview overview) {
@@ -143,7 +192,7 @@ public final class HomeFragment extends Fragment {
         TextView remShort = view.findViewById(R.id.home_goal_remaining_short);
         TextView tip = view.findViewById(R.id.home_goal_tip);
         if (remaining == 0) {
-            remShort.setText("100%");
+            remShort.setText(R.string.home_goal_done_short);
             tip.setText(R.string.home_goal_completed);
         } else {
             String remText = getString(R.string.home_goal_remaining_format, remaining);
@@ -163,7 +212,11 @@ public final class HomeFragment extends Fragment {
 
         // Suggested Topics
         RecyclerView topicsList = view.findViewById(R.id.home_topics_list);
+        android.os.Parcelable topicScroll = topicsList.getLayoutManager().onSaveInstanceState();
         topicsList.setAdapter(new SuggestedTopicAdapter(overview.topics));
+        topicsList.getLayoutManager().onRestoreInstanceState(topicScroll);
+        view.findViewById(R.id.home_topics_empty).setVisibility(overview.topics.isEmpty() ? View.VISIBLE : View.GONE);
+        topicsList.setVisibility(overview.topics.isEmpty() ? View.GONE : View.VISIBLE);
 
         // Recent Topic / Word
         TextView recentTopic = view.findViewById(R.id.home_recent_topic_name);
@@ -181,14 +234,25 @@ public final class HomeFragment extends Fragment {
             recentSpeakWord = overview.recentWordEnglish;
             speakBtn.setVisibility(View.VISIBLE);
         } else {
-            primaryTopicId = overview.topics.isEmpty() ? -1 : overview.topics.get(0).id;
-            recentTopic.setText(overview.topics.isEmpty() ? getString(R.string.home_recent) : overview.topics.get(0).name);
-            recentEng.setText(R.string.app_name);
+            primaryTopicId = -1;
+            for (Topic suggested : overview.topics) {
+                if (suggested.wordCount > 0) { primaryTopicId = suggested.id; break; }
+            }
+            recentTopic.setText(R.string.home_no_recent);
+            recentEng.setText(R.string.home_action_learn_new);
             recentPhon.setText("");
             recentViet.setText(R.string.home_recent_word_fallback);
             recentSpeakWord = "";
             speakBtn.setVisibility(View.GONE);
         }
+        quizTopicId = -1;
+        for (Topic suggested : overview.topics) {
+            if (suggested.wordCount >= 4) {
+                if (quizTopicId < 0) quizTopicId = suggested.id;
+                if (suggested.id == primaryTopicId) { quizTopicId = suggested.id; break; }
+            }
+        }
+        speakBtn.setEnabled(ttsReady && !recentSpeakWord.isEmpty());
     }
 
     private void renderWeekStrip(LinearLayout container, boolean[] studied) {
@@ -210,6 +274,10 @@ public final class HomeFragment extends Fragment {
             label.setText(labels[i]);
             label.setTextSize(11f);
             boolean active = studied != null && i < studied.length && studied[i];
+            col.setContentDescription(getString(R.string.study_day_description, getString(labels[i]),
+                    getString(active ? R.string.study_day_active : R.string.study_day_inactive)));
+            col.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);
+            label.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
             label.setTextColor(ContextCompat.getColor(requireContext(), active ? R.color.indigo_500 : R.color.text_secondary));
             col.addView(label);
 

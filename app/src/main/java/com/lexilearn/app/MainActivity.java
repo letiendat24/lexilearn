@@ -4,6 +4,8 @@ import android.os.Bundle;
 import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentTransaction;
+import androidx.lifecycle.Lifecycle;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -28,21 +30,21 @@ public final class MainActivity extends AppCompatActivity {
         });
         if (savedInstanceState != null) selectedTab = savedInstanceState.getInt(KEY_TAB, R.id.nav_home);
         nav = findViewById(R.id.bottom_navigation);
+        nav.setSaveEnabled(false);
         nav.setOnItemSelectedListener(item -> {
-            selectedTab = item.getItemId();
-            showTab(selectedTab);
+            if (getSupportFragmentManager().isStateSaved()) return false;
+            showTab(item.getItemId());
             return true;
         });
-        if (savedInstanceState == null) {
-            nav.setSelectedItemId(selectedTab);
-        }
+        nav.setSelectedItemId(selectedTab);
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override public void handleOnBackPressed() {
                 if (selectedTab != R.id.nav_home && nav != null) {
                     nav.setSelectedItemId(R.id.nav_home);
                 } else {
                     setEnabled(false);
-                    getOnBackPressedDispatcher().onBackPressed();
+                    try { getOnBackPressedDispatcher().onBackPressed(); }
+                    finally { setEnabled(true); }
                 }
             }
         });
@@ -53,14 +55,24 @@ public final class MainActivity extends AppCompatActivity {
     }
 
     private void showTab(int tabId) {
-        Fragment fragment;
-        if (tabId == R.id.nav_topics) fragment = new TopicListFragment();
-        else if (tabId == R.id.nav_review) fragment = new ReviewFragment();
-        else if (tabId == R.id.nav_profile) fragment = new ProfileFragment();
-        else fragment = new HomeFragment();
-        getSupportFragmentManager().beginTransaction()
-                .replace(R.id.fragment_container, fragment, String.valueOf(tabId))
-                .commit();
+        String tag = String.valueOf(tabId);
+        Fragment target = getSupportFragmentManager().findFragmentByTag(tag);
+        if (target == null) {
+            if (tabId == R.id.nav_topics) target = new TopicListFragment();
+            else if (tabId == R.id.nav_review) target = new ReviewFragment();
+            else if (tabId == R.id.nav_profile) target = new ProfileFragment();
+            else target = new HomeFragment();
+        }
+        FragmentTransaction transaction = getSupportFragmentManager().beginTransaction().setReorderingAllowed(true);
+        for (Fragment current : getSupportFragmentManager().getFragments()) {
+            if (current != target && current.isAdded()) {
+                transaction.hide(current).setMaxLifecycle(current, Lifecycle.State.STARTED);
+            }
+        }
+        if (!target.isAdded()) transaction.add(R.id.fragment_container, target, tag);
+        transaction.show(target).setMaxLifecycle(target, Lifecycle.State.RESUMED).setPrimaryNavigationFragment(target);
+        transaction.commitNow();
+        selectedTab = tabId;
     }
 
     @Override protected void onSaveInstanceState(Bundle state) {

@@ -4,6 +4,9 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.LinearLayout;
+import android.widget.TextView;
+import androidx.activity.OnBackPressedCallback;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -15,16 +18,25 @@ import com.lexilearn.app.R;
 
 /** Onboarding 3-slide screen matching Stitch 01-introduce.png. */
 public final class OnboardingActivity extends AppCompatActivity {
+    private static final String KEY_PAGE = "onboarding_page";
     private ViewPager2 pager;
     private LinearLayout dots;
     private MaterialButton continueBtn;
+    private int pageCount;
+    private boolean completed;
+    private final ViewPager2.OnPageChangeCallback pageCallback = new ViewPager2.OnPageChangeCallback() {
+        @Override public void onPageSelected(int position) { renderPage(position); }
+    };
 
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_onboarding);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.onboarding_root), (v, insets) -> {
+        View root = findViewById(R.id.onboarding_root);
+        int left = root.getPaddingLeft(), top = root.getPaddingTop();
+        int right = root.getPaddingRight(), bottom = root.getPaddingBottom();
+        ViewCompat.setOnApplyWindowInsetsListener(root, (v, insets) -> {
             Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(bars.left + 20, bars.top + 16, bars.right + 20, bars.bottom + 20);
+            v.setPadding(bars.left + left, bars.top + top, bars.right + right, bars.bottom + bottom);
             return insets;
         });
 
@@ -33,17 +45,12 @@ public final class OnboardingActivity extends AppCompatActivity {
         continueBtn = findViewById(R.id.onboarding_continue);
 
         OnboardingPagerAdapter adapter = new OnboardingPagerAdapter();
+        pageCount = adapter.getItemCount();
         pager.setAdapter(adapter);
-        renderDots(0, adapter.getItemCount());
-
-        pager.registerOnPageChangeCallback(new ViewPager2.OnPageChangeCallback() {
-            @Override public void onPageSelected(int position) {
-                renderDots(position, adapter.getItemCount());
-                continueBtn.setText(position == adapter.getItemCount() - 1
-                        ? R.string.onboarding_finish
-                        : R.string.onboarding_continue);
-            }
-        });
+        pager.registerOnPageChangeCallback(pageCallback);
+        int initialPage = savedInstanceState == null ? 0 : savedInstanceState.getInt(KEY_PAGE, 0);
+        pager.setCurrentItem(Math.max(0, Math.min(pageCount - 1, initialPage)), false);
+        renderPage(pager.getCurrentItem());
 
         findViewById(R.id.onboarding_skip).setOnClickListener(v -> finishOnboarding());
         findViewById(R.id.onboarding_start).setOnClickListener(v -> finishOnboarding());
@@ -52,6 +59,33 @@ public final class OnboardingActivity extends AppCompatActivity {
             if (next < adapter.getItemCount()) pager.setCurrentItem(next, true);
             else finishOnboarding();
         });
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override public void handleOnBackPressed() {
+                if (pager.getCurrentItem() > 0) pager.setCurrentItem(pager.getCurrentItem() - 1, true);
+                else {
+                    setEnabled(false);
+                    try { getOnBackPressedDispatcher().onBackPressed(); }
+                    finally { setEnabled(true); }
+                }
+            }
+        });
+    }
+
+    private void renderPage(int position) {
+        renderDots(position, pageCount);
+        continueBtn.setText(position == pageCount - 1 ? R.string.onboarding_finish : R.string.onboarding_continue);
+        ((TextView) findViewById(R.id.onboarding_page_count)).setText(
+                getString(R.string.onboarding_page_count, position + 1, pageCount));
+    }
+
+    @Override protected void onSaveInstanceState(@NonNull Bundle state) {
+        state.putInt(KEY_PAGE, pager.getCurrentItem());
+        super.onSaveInstanceState(state);
+    }
+
+    @Override protected void onDestroy() {
+        pager.unregisterOnPageChangeCallback(pageCallback);
+        super.onDestroy();
     }
 
     private void renderDots(int active, int count) {
@@ -70,6 +104,8 @@ public final class OnboardingActivity extends AppCompatActivity {
     }
 
     private void finishOnboarding() {
+        if (completed) return;
+        completed = true;
         SplashActivity.markOnboardingDone(this);
         if (isTaskRoot()) {
             startActivity(new Intent(this, MainActivity.class));
