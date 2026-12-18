@@ -6,9 +6,15 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.LinearLayout;
 import android.widget.ProgressBar;
+import android.widget.Spinner;
 import android.widget.TextView;
+import android.widget.Toast;
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
@@ -18,23 +24,42 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.lexilearn.app.R;
 import com.lexilearn.app.data.repository.QuizRepository;
+import com.lexilearn.app.domain.QuizDuration;
 import com.lexilearn.app.domain.QuizGenerator;
 import com.lexilearn.app.model.QuizAttempt;
 import com.lexilearn.app.utils.DatabaseExecutor;
 import com.lexilearn.app.utils.UserSession;
+import java.text.Collator;
+import java.text.DateFormat;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
+import java.util.Set;
+import java.util.TimeZone;
 
 /** Reads completed quiz snapshots, including after source vocabulary is edited or deleted. */
 public final class QuizHistoryActivity extends AppCompatActivity {
     private static final String EXTRA_ATTEMPT = "attempt_id";
-    private long attemptId;
+    private static final String STATE_FILTER = "filter";
+    private static final String STATE_TOPIC_FILTER = "topic_filter";
+    private long attemptId, userId;
+    private int filter;
     private RecyclerView list;
     private ProgressBar loading;
-    private TextView title, message, reviewAccuracy, reviewCountsPill;
-    private View reviewHeader, reviewFooter;
+    private TextView title, message, reviewAccuracy, reviewCountsPill, reviewDuration;
+    private View reviewHeader, reviewFooter, historyFilters, deleteAll;
+    private AlertDialog deleteDialog;
+    private boolean historyBusy;
+    private Spinner topicFilter;
+    private String selectedTopic;
+    private List<QuizAttempt> attempts = new ArrayList<>();
     private ChipGroup filterChips;
     private Chip chipAll, chipWrong, chipCorrect;
     private List<QuizGenerator.Question> answers = new ArrayList<>();
@@ -55,6 +80,9 @@ public final class QuizHistoryActivity extends AppCompatActivity {
         });
 
         attemptId = getIntent().getLongExtra(EXTRA_ATTEMPT, 0);
+        userId = UserSession.id(this);
+        if (state != null) filter = state.getInt(STATE_FILTER, 0);
+        if (state != null) selectedTopic = state.getString(STATE_TOPIC_FILTER);
         title = findViewById(R.id.history_title);
         message = findViewById(R.id.history_message);
         loading = findViewById(R.id.history_loading);
@@ -63,6 +91,12 @@ public final class QuizHistoryActivity extends AppCompatActivity {
         reviewFooter = findViewById(R.id.history_review_footer);
         reviewAccuracy = findViewById(R.id.history_review_accuracy);
         reviewCountsPill = findViewById(R.id.history_review_counts_pill);
+        reviewDuration = findViewById(R.id.history_review_duration);
+        historyFilters = findViewById(R.id.history_filters);
+        deleteAll = findViewById(R.id.history_delete_all);
+        deleteAll.setOnClickListener(v -> confirmDelete(null));
+        topicFilter = findViewById(R.id.history_topic_filter);
+        topicFilter.setSaveEnabled(false);
         filterChips = findViewById(R.id.history_filter_chips);
         chipAll = findViewById(R.id.review_chip_all);
         chipWrong = findViewById(R.id.review_chip_wrong);
@@ -78,13 +112,96 @@ public final class QuizHistoryActivity extends AppCompatActivity {
     }
 
     private void loadHistory() {
-        DatabaseExecutor.submit(() -> new QuizRepository(this).history(UserSession.id(this)), (attempts, error) -> {
+        setHistoryBusy(true);
+        loading.setVisibility(View.VISIBLE);
+        message.setVisibility(View.GONE);
+        DatabaseExecutor.submit(() -> new QuizRepository(this).history(userId), (loaded, error) -> {
             if (isFinishing() || isDestroyed()) return;
             loading.setVisibility(View.GONE);
-            if (error != null) { showMessage(R.string.error_db); return; }
-            if (attempts.isEmpty()) { showMessage(R.string.quiz_history_empty_title); return; }
-            list.setAdapter(new AttemptAdapter(attempts));
+            if (error != null) { setHistoryBusy(false); showMessage(R.string.error_db); return; }
+            attempts = loaded;
+            setupTopicFilter();
+            setHistoryBusy(false);
         });
+    }
+
+    private void setupTopicFilter() {
+        // Use saved names so deleted topics remain available in the filter.
+        Set<String> names = new HashSet<>();
+        for (QuizAttempt attempt : attempts) names.add(attempt.topicName);
+        List<String> choices = new ArrayList<>();
+        choices.addAll(names);
+        choices.sort(Collator.getInstance());
+        choices.add(0, getString(R.string.quiz_history_all_topics));
+        int selection = selectedTopic == null ? 0 : choices.subList(1, choices.size()).indexOf(selectedTopic) + 1;
+        if (selection == 0) selectedTopic = null;
+        topicFilter.setOnItemSelectedListener(null);
+        topicFilter.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, choices));
+        topicFilter.setSelection(selection);
+        topicFilter.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                selectedTopic = position == 0 ? null : choices.get(position);
+                showAttempts();
+            }
+            @Override public void onNothingSelected(AdapterView<?> parent) { }
+        });
+        historyFilters.setVisibility(View.VISIBLE);
+        showAttempts();
+    }
+
+    private void showAttempts() {
+        List<QuizAttempt> visible = new ArrayList<>();
+        for (QuizAttempt attempt : attempts)
+            if (selectedTopic == null || selectedTopic.equals(attempt.topicName)) visible.add(attempt);
+        list.setAdapter(new AttemptAdapter(visible));
+        if (visible.isEmpty()) showMessage(selectedTopic == null ? R.string.quiz_history_empty_title : R.string.quiz_history_topic_empty);
+        else message.setVisibility(View.GONE);
+    }
+
+    private void setHistoryBusy(boolean busy) {
+        historyBusy = busy;
+        topicFilter.setEnabled(!busy);
+        deleteAll.setEnabled(!busy && !attempts.isEmpty());
+        if (list.getAdapter() != null) list.getAdapter().notifyDataSetChanged();
+    }
+
+    private void confirmDelete(QuizAttempt attempt) {
+        if (historyBusy || attempts.isEmpty() || deleteDialog != null && deleteDialog.isShowing()) return;
+        String detail = attempt == null
+                ? getString(R.string.quiz_history_delete_all_message, attempts.size())
+                : getString(R.string.quiz_history_delete_message, attempt.topicName, localTime(attempt.completedAt));
+        deleteDialog = new MaterialAlertDialogBuilder(this)
+                .setTitle(attempt == null ? R.string.quiz_history_delete_all_title : R.string.quiz_history_delete_title)
+                .setMessage(detail)
+                .setNegativeButton(R.string.btn_cancel, null)
+                .setPositiveButton(R.string.btn_delete, (dialog, which) -> deleteHistory(attempt)).show();
+    }
+
+    private void deleteHistory(QuizAttempt attempt) {
+        if (historyBusy) return;
+        setHistoryBusy(true);
+        loading.setVisibility(View.VISIBLE);
+        message.setVisibility(View.GONE);
+        Context app = getApplicationContext();
+        DatabaseExecutor.submit(() -> {
+            QuizRepository repository = new QuizRepository(app);
+            return attempt == null ? repository.deleteAll(userId) : repository.delete(attempt.id, userId) ? 1 : 0;
+        }, (deleted, error) -> {
+            if (isFinishing() || isDestroyed()) return;
+            if (error != null) {
+                loading.setVisibility(View.GONE);
+                setHistoryBusy(false);
+                showMessage(R.string.quiz_history_delete_error);
+                return;
+            }
+            Toast.makeText(this, R.string.quiz_history_deleted, Toast.LENGTH_SHORT).show();
+            loadHistory();
+        });
+    }
+
+    @Override protected void onDestroy() {
+        if (deleteDialog != null) deleteDialog.dismiss();
+        super.onDestroy();
     }
 
     private void loadReview() {
@@ -92,9 +209,9 @@ public final class QuizHistoryActivity extends AppCompatActivity {
         findViewById(R.id.history_close).setVisibility(View.VISIBLE);
         QuizRepository repository = new QuizRepository(this);
         DatabaseExecutor.submit(() -> {
-            QuizAttempt attempt = repository.attempt(attemptId, UserSession.id(this));
+            QuizAttempt attempt = repository.attempt(attemptId, userId);
             if (attempt == null) return null;
-            return new ReviewData(attempt, repository.answers(attemptId, UserSession.id(this)));
+            return new ReviewData(attempt, repository.answers(attemptId, userId));
         }, (data, error) -> {
             if (isFinishing() || isDestroyed()) return;
             loading.setVisibility(View.GONE);
@@ -110,11 +227,13 @@ public final class QuizHistoryActivity extends AppCompatActivity {
             reviewFooter.setVisibility(View.VISIBLE);
             reviewAccuracy.setText(getString(R.string.quiz_review_accuracy_label, accuracy));
             reviewCountsPill.setText(getString(R.string.quiz_review_counts_pill, correct, wrong));
+            reviewDuration.setText(getString(R.string.quiz_duration_format, QuizDuration.format(data.attempt.durationMillis)));
 
             chipAll.setText(getString(R.string.quiz_review_filter_all_count, answers.size()));
             chipWrong.setText(getString(R.string.quiz_review_filter_wrong_count, wrong));
             chipCorrect.setText(getString(R.string.quiz_review_filter_correct_count, correct));
 
+            filterChips.check(filter == 1 ? R.id.review_chip_wrong : filter == 2 ? R.id.review_chip_correct : R.id.review_chip_all);
             filterChips.setOnCheckedStateChangeListener((group, checkedIds) -> {
                 if (checkedIds.isEmpty()) return;
                 int id = checkedIds.get(0);
@@ -122,11 +241,12 @@ public final class QuizHistoryActivity extends AppCompatActivity {
                 else if (id == R.id.review_chip_correct) showAnswers(2);
                 else showAnswers(0);
             });
-            showAnswers(0);
+            showAnswers(filter);
         });
     }
 
     private void showAnswers(int selection) {
+        filter = selection;
         List<QuizGenerator.Question> visible = new ArrayList<>();
         for (QuizGenerator.Question question : answers) {
             boolean correct = question.selected == question.correct;
@@ -135,6 +255,26 @@ public final class QuizHistoryActivity extends AppCompatActivity {
         list.setAdapter(new AnswerAdapter(visible));
         if (visible.isEmpty()) showMessage(R.string.phase4_no_filtered_answers);
         else message.setVisibility(View.GONE);
+    }
+
+    @Override protected void onSaveInstanceState(Bundle state) {
+        state.putInt(STATE_FILTER, filter);
+        state.putString(STATE_TOPIC_FILTER, selectedTopic);
+        super.onSaveInstanceState(state);
+    }
+
+    private String localTime(String timestamp) {
+        SimpleDateFormat utc = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.US);
+        utc.setTimeZone(TimeZone.getTimeZone("UTC"));
+        try {
+            Date value = utc.parse(timestamp);
+            return DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(value);
+        } catch (ParseException exception) { return timestamp; }
+    }
+
+    private String formatLabel(String format) {
+        return getString(QuizGenerator.EN_VI.equals(format) ? R.string.quiz_setup_format_en_vi
+                : QuizGenerator.VI_EN.equals(format) ? R.string.quiz_setup_format_vi_en : R.string.quiz_setup_format_mixed);
     }
 
     private void showMessage(int id) {
@@ -154,10 +294,18 @@ public final class QuizHistoryActivity extends AppCompatActivity {
             QuizAttempt attempt = attempts.get(position);
             holder.title.setText(attempt.topicName);
             int pct = attempt.total == 0 ? 0 : 100 * attempt.correct / attempt.total;
-            holder.detail.setText(getString(R.string.quiz_history_score_format, attempt.correct, attempt.total, pct)
-                    + "\n" + attempt.completedAt);
-            holder.badge.setText(pct + "%");
-            holder.itemView.setOnClickListener(v -> startActivity(review(QuizHistoryActivity.this, attempt.id)));
+            holder.detail.setText(getString(R.string.quiz_history_detail_format,
+                    getString(R.string.quiz_history_score_format, attempt.correct, attempt.total, pct),
+                    formatLabel(attempt.format), localTime(attempt.completedAt),
+                    getString(R.string.quiz_duration_format, QuizDuration.format(attempt.durationMillis))));
+            holder.badge.setText(getString(R.string.quiz_history_accuracy_format, pct));
+            holder.delete.setEnabled(!historyBusy);
+            holder.delete.setContentDescription(getString(R.string.quiz_history_delete_description,
+                    attempt.topicName, localTime(attempt.completedAt)));
+            holder.delete.setOnClickListener(v -> confirmDelete(attempt));
+            holder.itemView.setOnClickListener(v -> {
+                if (!historyBusy) startActivity(review(QuizHistoryActivity.this, attempt.id));
+            });
         }
 
         @Override public int getItemCount() { return attempts.size(); }
@@ -182,24 +330,34 @@ public final class QuizHistoryActivity extends AppCompatActivity {
             h.accentBar.setVisibility(isCorrect ? View.GONE : View.VISIBLE);
 
             if (isCorrect) {
-                h.status.setText("✓ " + getString(R.string.quiz_review_correct_label));
+                h.status.setText(R.string.quiz_review_correct_label);
                 h.status.setBackgroundResource(R.drawable.bg_pill_green);
                 h.status.setTextColor(ContextCompat.getColor(QuizHistoryActivity.this, R.color.color_green_text));
-                h.wrongBox.setVisibility(View.GONE);
-                h.correctPill.setText(R.string.quiz_review_your_correct_pill);
-                h.correctPill.setTextColor(ContextCompat.getColor(QuizHistoryActivity.this, R.color.indigo_500));
             } else {
-                h.status.setText("! " + getString(R.string.quiz_review_wrong_label));
+                h.status.setText(R.string.quiz_review_wrong_label);
                 h.status.setBackgroundResource(R.drawable.bg_pill_red);
                 h.status.setTextColor(ContextCompat.getColor(QuizHistoryActivity.this, R.color.color_red_text));
-                h.wrongBox.setVisibility(View.VISIBLE);
-                h.wrongText.setText(q.options[q.selected]);
-                h.correctPill.setText(R.string.quiz_review_correct_pill);
-                h.correctPill.setTextColor(ContextCompat.getColor(QuizHistoryActivity.this, R.color.color_green_text));
             }
 
             h.prompt.setText(q.text);
-            h.correctText.setText(q.options[q.correct]);
+            h.options.removeAllViews();
+            for (int i = 0; i < q.options.length; i++) {
+                View option = LayoutInflater.from(h.itemView.getContext()).inflate(R.layout.item_quiz_review_option, h.options, false);
+                TextView text = option.findViewById(R.id.review_option_text);
+                TextView label = option.findViewById(R.id.review_option_label);
+                text.setText(getString(R.string.quiz_review_option_format, String.valueOf((char) ('A' + i)), q.options[i]));
+                boolean correctOption = i == q.correct, selectedOption = i == q.selected;
+                option.setBackgroundResource(correctOption ? R.drawable.bg_option_correct
+                        : selectedOption ? R.drawable.bg_option_wrong : R.drawable.bg_option_card);
+                int color = ContextCompat.getColor(QuizHistoryActivity.this, correctOption ? R.color.color_green_text
+                        : selectedOption ? R.color.color_red_text : R.color.text_primary);
+                text.setTextColor(color); label.setTextColor(color);
+                label.setVisibility(correctOption || selectedOption ? View.VISIBLE : View.GONE);
+                if (correctOption && selectedOption) label.setText(R.string.quiz_review_selected_correct);
+                else if (correctOption) label.setText(R.string.quiz_review_correct_answer);
+                else if (selectedOption) label.setText(R.string.quiz_review_your_answer);
+                h.options.addView(option);
+            }
         }
 
         @Override public int getItemCount() { return values.size(); }
@@ -207,17 +365,20 @@ public final class QuizHistoryActivity extends AppCompatActivity {
 
     private static final class AttemptRow extends RecyclerView.ViewHolder {
         final TextView title, detail, badge;
+        final View delete;
         AttemptRow(View item) {
             super(item);
             title = item.findViewById(R.id.item_history_title);
             detail = item.findViewById(R.id.item_history_detail);
             badge = item.findViewById(R.id.item_history_badge);
+            delete = item.findViewById(R.id.item_history_delete);
         }
     }
 
     private static final class ReviewRow extends RecyclerView.ViewHolder {
-        final View accentBar, wrongBox;
-        final TextView index, status, prompt, wrongText, correctText, correctPill;
+        final View accentBar;
+        final TextView index, status, prompt;
+        final LinearLayout options;
 
         ReviewRow(View item) {
             super(item);
@@ -225,10 +386,7 @@ public final class QuizHistoryActivity extends AppCompatActivity {
             index = item.findViewById(R.id.review_q_index);
             status = item.findViewById(R.id.review_q_status);
             prompt = item.findViewById(R.id.review_q_prompt);
-            wrongBox = item.findViewById(R.id.review_wrong_box);
-            wrongText = item.findViewById(R.id.review_wrong_text);
-            correctText = item.findViewById(R.id.review_correct_text);
-            correctPill = item.findViewById(R.id.review_correct_pill);
+            options = item.findViewById(R.id.review_options);
         }
     }
 

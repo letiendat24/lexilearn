@@ -54,6 +54,46 @@
         android:layout_height="1dp"
         android:background="@color/card_border" />
 
+    <LinearLayout
+        android:id="@+id/history_filters"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="14dp"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:labelFor="@id/history_topic_filter"
+            android:text="@string/quiz_history_topic_filter"
+            android:textColor="@color/text_primary"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <Spinner
+            android:id="@+id/history_topic_filter"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_option_card"
+            android:paddingHorizontal="12dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/history_delete_all"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            android:layout_marginTop="4dp"
+            android:minHeight="48dp"
+            android:text="@string/quiz_history_delete_all"
+            android:textColor="@color/color_red_text"
+            app:icon="@drawable/ic_delete"
+            app:iconTint="@color/color_red_text" />
+    </LinearLayout>
+
     <!-- Summary Banner & Filter Chips (visible in Review mode matching 14.png) -->
     <LinearLayout
         android:id="@+id/history_review_header"
@@ -102,7 +142,7 @@
                         android:letterSpacing="0.06"
                         android:text="@string/quiz_review_overview_label"
                         android:textColor="@color/text_secondary"
-                        android:textSize="10sp"
+                        android:textSize="11sp"
                         android:textStyle="bold" />
 
                     <TextView
@@ -126,6 +166,14 @@
                     android:textStyle="bold" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            android:id="@+id/history_review_duration"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:textColor="@color/text_secondary"
+            android:textSize="14sp" />
 
         <HorizontalScrollView
             android:layout_width="match_parent"

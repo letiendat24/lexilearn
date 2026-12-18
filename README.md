@@ -26,7 +26,7 @@ Thanh điều hướng có bốn tab: **Trang chủ**, **Học từ**, **Ôn t�
 
 1. Vào **Học từ**, mở một chủ đề mẫu, tìm/lọc từ. Tạo một chủ đề, chọn biểu tượng và màu, thêm một từ, sửa từ rồi đóng/mở app để kiểm tra dữ liệu vẫn còn. Khi xóa, app yêu cầu xác nhận; chủ đề còn từ không thể xóa trực tiếp.
 2. Trong chi tiết chủ đề, mở **Flashcard**. Chạm thẻ để xem nghĩa/ví dụ, chuyển trước/sau, thử nút phát âm và đánh giá **Quên rồi / Hơi nhớ / Đã thuộc**. Màn hình cuối cho biết số thẻ đã xem và đã đánh giá. Phát âm dùng TextToSpeech của thiết bị; app báo nếu thiếu giọng hoặc dữ liệu tiếng Anh.
-3. Mở **Quiz** của chủ đề, chọn hướng Anh→Việt, Việt→Anh hoặc hỗn hợp và số câu hợp lệ. Hoàn thành bài để xem điểm, sau đó mở **Lịch sử kiểm tra** và **Xem lại đáp án**. Làm lại tạo một lượt mới. Lịch sử lưu bản chụp câu hỏi và bốn lựa chọn, nên vẫn xem được sau khi sửa hoặc xóa từ/chủ đề gốc.
+3. Mở **Quiz** của chủ đề, chọn hướng Anh→Việt, Việt→Anh hoặc hỗn hợp và số câu hợp lệ. Đồng hồ đếm thời gian từ lúc bắt đầu; hoàn thành bài để xem điểm và thời gian làm bài. Mở **Lịch sử kiểm tra**, dùng **Lọc theo chủ đề** hoặc **Tất cả chủ đề**, chọn bài để **Xem lại đáp án**. Nút thùng rác xóa từng bài; **Xóa toàn bộ lịch sử** xóa bài ở mọi chủ đề của hồ sơ hiện tại, kể cả khi đang lọc. Cả hai đều hỏi xác nhận. Làm lại tạo một lượt mới. Lịch sử lưu bản chụp câu hỏi và bốn lựa chọn, nên vẫn xem và lọc được sau khi sửa hoặc xóa từ/chủ đề gốc.
 4. Vào **Ôn tập** để xem từ đến hạn và bắt đầu phiên ôn. Đánh giá một từ sẽ cập nhật lịch ôn và lịch sử hoạt động. Quy tắc mặc định là **Quên rồi: 1 ngày; Hơi nhớ: 3 ngày; Đã thuộc: 7 ngày**. Có thể đổi ba khoảng này trong hồ sơ; đây là quy tắc cố định, không phải AI.
 5. Vào **Cá nhân** để sửa tên, mục tiêu từ mới mỗi ngày, giờ nhắc và các khoảng ôn; tạo/chọn hồ sơ khác để kiểm tra tiến độ, lịch sử quiz và thống kê tách riêng. Chủ đề và danh sách từ dùng chung trên thiết bị. Khi bật nhắc học, quyền thông báo có thể được hỏi trên Android 13 trở lên; từ chối quyền không chặn việc học.
 
@@ -48,7 +48,7 @@ Trang chủ hiển thị tổng từ, tiến độ học, số từ đến hạn
 
 SQLite hiện ở **version 4**, gồm bảy bảng: `users`, `topics`, `vocabulary`, `learning_progress`, `quiz_attempts`, `quiz_answers`, `study_events`. Foreign keys được bật trong `onConfigure`. Tiến độ học có khóa `(user_id, vocabulary_id)`. Một từ thuộc một chủ đề; cùng cách viết được phép xuất hiện ở nhiều chủ đề. Việc lưu một bài quiz hoàn thành và tất cả đáp án dùng một transaction. Migration v1→v2 thêm token riêng cho lượt quiz; v2→v3 thêm các khoảng ôn theo hồ sơ; v3→v4 thêm token chống tạo trùng hồ sơ khi màn hình được tạo lại. Các migration giữ bản ghi cũ.
 
-Xóa từ sẽ xóa tiến độ và hoạt động học gắn với từ đó, nên thống kê hoạt động có thể thay đổi. Khóa tham chiếu từ/chủ đề trong lịch sử quiz chuyển thành `NULL`, còn bản chụp nội dung quiz được giữ lại.
+Xóa từ sẽ xóa tiến độ và hoạt động học gắn với từ đó, nên thống kê hoạt động có thể thay đổi. Khóa tham chiếu từ/chủ đề trong lịch sử quiz chuyển thành `NULL`, còn bản chụp nội dung quiz được giữ lại. Xóa lịch sử quiz sẽ xóa cả đáp án của bài bằng `ON DELETE CASCADE` và cập nhật thống kê quiz; chỉ áp dụng cho hồ sơ hiện tại.
 
 ## Kiểm thử và giới hạn xác nhận
 

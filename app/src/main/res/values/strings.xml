@@ -169,7 +169,15 @@
     <string name="quiz_setup_format_mixed">Hỗn hợp</string>
     <string name="quiz_setup_count_label">Số câu hỏi</string>
     <string name="quiz_setup_btn_start">Bắt đầu kiểm tra</string>
-    <string name="quiz_setup_not_enough_words">Chủ đề cần ít nhất 4 từ để tạo quiz.</string>
+    <string name="quiz_setup_not_enough_words">Chưa đủ dữ liệu cho hình thức này. Quiz cần 4 đáp án khác nhau và câu hỏi chỉ có một đáp án đúng. Hãy thêm từ với nghĩa khác nhau hoặc chọn hình thức/chủ đề khác.</string>
+    <string name="quiz_change_topic">Đổi chủ đề</string>
+    <string name="quiz_reload">Tải lại</string>
+    <string name="quiz_saving">Đang lưu kết quả…</string>
+    <string name="quiz_save_error">Chưa lưu được kết quả. Hãy bấm Hoàn thành để thử lại.</string>
+    <string name="quiz_exit_title">Thoát bài kiểm tra?</string>
+    <string name="quiz_exit_message">Bài đang làm sẽ không được lưu vào lịch sử.</string>
+    <string name="quiz_exit_continue">Tiếp tục làm</string>
+    <string name="quiz_exit_confirm">Thoát bài</string>
     <string name="quiz_title">Kiểm Tra</string>
     <string name="quiz_progress_format">Câu %1$d / %2$d</string>
     <string name="quiz_question_en_vi">Từ trên có nghĩa là gì trong tiếng Việt?</string>
@@ -182,6 +190,8 @@
     <string name="quiz_result_title">Kết Quả Kiểm Tra</string>
     <string name="quiz_result_score_format">%1$d / %2$d câu đúng</string>
     <string name="quiz_result_accuracy_format">Tỷ lệ chính xác: %d%%</string>
+    <string name="quiz_timer_format">Thời gian: %s</string>
+    <string name="quiz_duration_format">Thời gian làm bài: %s</string>
     <string name="quiz_result_btn_review">Xem lại đáp án</string>
     <string name="quiz_result_btn_retry">Làm lại</string>
     <string name="quiz_result_btn_home">Về trang chủ</string>
@@ -195,11 +205,27 @@
     <string name="quiz_review_correct_answer">Đáp án đúng</string>
     <string name="quiz_review_correct_label">Đúng</string>
     <string name="quiz_review_wrong_label">Chưa đúng</string>
+    <string name="quiz_review_option_format">%1$s. %2$s</string>
+    <string name="quiz_review_selected_correct">Bạn chọn • Đáp án đúng</string>
     <!-- Quiz History -->
     <string name="quiz_history_title">Lịch Sử Kiểm Tra</string>
     <string name="quiz_history_empty_title">Chưa có lịch sử</string>
     <string name="quiz_history_empty_desc">Hãy làm quiz đầu tiên của bạn!</string>
     <string name="quiz_history_score_format">%1$d/%2$d câu đúng (%3$d%%)</string>
+    <string name="quiz_history_accuracy_format">%d%%</string>
+    <string name="quiz_history_detail_format">%1$s\n%2$s • %3$s\n%4$s</string>
+    <string name="quiz_history_topic_filter">Lọc theo chủ đề</string>
+    <string name="quiz_history_all_topics">Tất cả chủ đề</string>
+    <string name="quiz_history_topic_empty">Chưa có bài kiểm tra trong chủ đề này.</string>
+    <string name="quiz_history_delete_all">Xóa toàn bộ lịch sử</string>
+    <string name="quiz_history_delete_title">Xóa bài kiểm tra?</string>
+    <string name="quiz_history_delete_description">Xóa bài %1$s, %2$s</string>
+    <string name="quiz_history_delete_message">Bài “%1$s” (%2$s) sẽ bị xóa vĩnh viễn.</string>
+    <string name="quiz_history_delete_all_title">Xóa toàn bộ lịch sử?</string>
+    <string name="quiz_history_delete_all_message">Xóa %1$d bài ở mọi chủ đề của hồ sơ này. Không thể hoàn tác.</string>
+    <string name="quiz_history_delete_error">Xóa thất bại. Vui lòng thử lại.</string>
+    <string name="quiz_history_deleted">Đã xóa.</string>
+    <string name="quiz_result_history_deleted">Bài này đã được xóa khỏi lịch sử. Bạn có thể làm bài mới.</string>
     <string name="phase4_no_filtered_answers">Không có câu hỏi phù hợp với bộ lọc.</string>
 
     <!-- Review -->
