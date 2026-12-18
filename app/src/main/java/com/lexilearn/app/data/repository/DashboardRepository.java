@@ -44,6 +44,13 @@ public final class DashboardRepository {
         int due = count(db, "SELECT COUNT(*) FROM learning_progress WHERE user_id=? AND next_review_at IS NOT NULL AND next_review_at<=?", new String[]{String.valueOf(userId), now});
         String today = ReviewSchedule.localStudyDate(nowMillis);
         int newToday = count(db, "SELECT COUNT(*) FROM (SELECT vocabulary_id,MIN(study_date) first_date FROM study_events WHERE user_id=? AND studied_at<=? GROUP BY vocabulary_id HAVING first_date=?)", new String[]{String.valueOf(userId), now, today});
+        int total = count(db, "SELECT COUNT(*) FROM vocabulary", null);
+        int studied = count(db, "SELECT COUNT(*) FROM learning_progress WHERE user_id=? AND review_count>0", new String[]{String.valueOf(userId)});
+        int memorized = count(db, "SELECT COUNT(*) FROM learning_progress WHERE user_id=? AND status='memorized'", new String[]{String.valueOf(userId)});
+        int due = count(db, "SELECT COUNT(*) FROM learning_progress WHERE user_id=? AND next_review_at IS NOT NULL AND next_review_at<=?", new String[]{String.valueOf(userId),
+                ReviewSchedule.utcTimestamp(ReviewSchedule.endOfLocalDayMillis(System.currentTimeMillis()))});
+        String today = ReviewSchedule.localStudyDate(System.currentTimeMillis());
+        int newToday = count(db, "SELECT COUNT(*) FROM (SELECT vocabulary_id,MIN(study_date) first_date FROM study_events WHERE user_id=? GROUP BY vocabulary_id HAVING first_date=?)", new String[]{String.valueOf(userId), today});
         int quizzes = count(db, "SELECT COUNT(*) FROM quiz_attempts WHERE user_id=?", new String[]{String.valueOf(userId)});
         int quizCorrect = count(db, "SELECT COALESCE(SUM(correct_count),0) FROM quiz_attempts WHERE user_id=?", new String[]{String.valueOf(userId)});
         int quizQuestions = count(db, "SELECT COALESCE(SUM(total_questions),0) FROM quiz_attempts WHERE user_id=?", new String[]{String.valueOf(userId)});

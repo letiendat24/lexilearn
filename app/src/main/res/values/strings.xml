@@ -305,7 +305,7 @@
     <string name="phase2_color_purple">Tím</string>
     <!-- Phase 5 -->
     <string name="phase5_start_review">Bắt đầu ôn tập</string>
-    <string name="phase5_review_rule">Lịch ôn mặc định: Quên rồi sau 1 ngày, Hơi nhớ sau 3 ngày, Đã thuộc sau 7 ngày. Bạn có thể điều chỉnh trong hồ sơ.</string>
+    <string name="phase5_review_rule">Lịch ôn mặc định: Quên rồi sau 1 ngày, Hơi nhớ sau 3 ngày, Đã thuộc sau 7 ngày. Mỗi lần liên tiếp chọn Đã thuộc, khoảng cách nhân đôi (7 → 14 → 28 ngày, tối đa 180 ngày). Bạn có thể điều chỉnh số ngày gốc trong hồ sơ.</string>
     <string name="phase5_goal_progress">Từ mới hôm nay: %1$d / %2$d</string>
     <string name="phase5_home_metrics">Đã học: %1$d • Đã thuộc: %2$d • Đến hạn: %3$d\nQuiz: %4$d • Độ chính xác: %5$d%% • Chuỗi học: %6$d ngày</string>
     <string name="phase5_stats_summary">Đã học: %1$d • Đã thuộc: %2$d\nQuiz: %3$d • Độ chính xác: %4$d%%\nChuỗi học: %5$d ngày</string>
@@ -324,7 +324,7 @@
     <string name="phase5_hard_interval">Hơi nhớ: số ngày chờ</string>
     <string name="phase5_remembered_interval">Đã thuộc: số ngày chờ</string>
     <string name="phase5_intervals_invalid">Mỗi khoảng ôn phải từ 1 đến 30 ngày.</string>
-    <string name="phase5_schedule_note">Quên rồi, Hơi nhớ và Đã thuộc sẽ hẹn ôn theo số ngày trong hồ sơ của bạn.</string>
+    <string name="phase5_schedule_note">Quên rồi và Hơi nhớ hẹn ôn theo số ngày trong hồ sơ. Đã thuộc liên tiếp sẽ nhân đôi khoảng cách (tối đa 180 ngày).</string>
     <!-- Stitch UI additions -->
     <string name="brand_overline">LEXILEARN</string>
     <string name="splash_feature_pill">Ôn tập thông minh • Lưu trữ Offline</string>
@@ -355,6 +355,7 @@
     <string name="flashcard_opened_label">Đã mở</string>
     <string name="flashcard_rate_prompt">Đánh giá khả năng nhớ từ</string>
     <string name="flashcard_days_format">%d ngày</string>
+    <string name="flashcard_rating_label_format">%1$s\n%2$s</string>
     <string name="quiz_review_overview_label">KẾT QUẢ TỔNG QUAN</string>
     <string name="quiz_review_accuracy_label">Tỷ lệ chính xác: %d%%</string>
     <string name="quiz_review_counts_pill">Đúng %1$d • Sai %2$d</string>

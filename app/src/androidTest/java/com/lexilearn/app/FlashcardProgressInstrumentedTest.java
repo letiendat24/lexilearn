@@ -39,6 +39,13 @@ public class FlashcardProgressInstrumentedTest {
             try { repository.rate(1, -999, "forgot", now); fail("Expected foreign-key rejection"); }
             catch (android.database.sqlite.SQLiteConstraintException expected) { /* rollback */ }
             assertEquals(2, count(db, "SELECT COUNT(*) FROM study_events"));
+            // Hard -> Remembered starts a streak (7 days); a second Remembered doubles it (14 days); Forgot resets it.
+            assertEquals("2026-01-08T00:00:00.000Z", singleString(db, "SELECT next_review_at FROM learning_progress WHERE user_id=1 AND vocabulary_id=1"));
+            repository.rate(1, 1, "remembered", now + 1);
+            assertEquals("2026-01-15T00:00:00.001Z", singleString(db, "SELECT next_review_at FROM learning_progress WHERE user_id=1 AND vocabulary_id=1"));
+            repository.rate(1, 1, "forgot", now + 2);
+            repository.rate(1, 1, "remembered", now + 3);
+            assertEquals("2026-01-08T00:00:00.003Z", singleString(db, "SELECT next_review_at FROM learning_progress WHERE user_id=1 AND vocabulary_id=1"));
         } finally {
             helper.close();
             base.deleteDatabase(name);
